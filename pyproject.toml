@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sentiflow"
-version = "1.0.0b0"
+version = "1.0.0"
 description = "Normalize streaming LLM tokens into natural-language sentences and Markdown blocks."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -20,7 +20,7 @@ keywords = [
     "translation",
 ]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",

@@ -9,8 +9,8 @@ from sentiflow.streams import SentenceStream as LegacySentenceStream
 from sentiflow.window import Window as LegacyWindow
 
 
-def test_version_is_beta() -> None:
-    assert sentiflow.__version__ == "1.0.0b0"
+def test_version_is_stable() -> None:
+    assert sentiflow.__version__ == "1.0.0"
 
 
 def test_public_api_exports() -> None:

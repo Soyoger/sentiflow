@@ -26,7 +26,7 @@ from .streams import (
     sentences,
 )
 
-__version__ = "1.0.0b0"
+__version__ = "1.0.0"
 
 __all__ = [
     "AsyncMarkdownStream",

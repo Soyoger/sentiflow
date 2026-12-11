@@ -7,7 +7,7 @@ authors:
 repository-code: "https://github.com/Soyoger/sentiflow"
 url: "https://github.com/Soyoger/sentiflow"
 license: MIT
-version: 1.0.0b0
+version: 1.0.0
 date-released: 2026-12-11
 keywords:
   - streaming

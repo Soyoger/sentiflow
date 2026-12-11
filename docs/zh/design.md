@@ -254,9 +254,9 @@ EMPTY → BUFFERING → EMPTY
 
 发布检查：
 
-1. 更新 changelog 和文档。
+1. 更新版本元数据、changelog 和文档。
 2. 运行测试、Ruff、mypy、build 和 `twine check`。
 3. 在干净环境安装 wheel。
-4. 创建 Git tag 和 GitHub Release。
+4. 确认目标版本尚未发布，然后创建 Git tag 和 GitHub Release。
 5. 通过 PyPI Trusted Publishing 发布。
 6. 验证已发布包和文档链接。

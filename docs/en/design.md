@@ -255,9 +255,9 @@ Packaging constraints:
 
 Release checklist:
 
-1. Update changelog and documentation.
+1. Update version metadata, changelog, and documentation.
 2. Run tests, Ruff, mypy, build, and `twine check`.
 3. Install the wheel in a clean environment.
-4. Create a Git tag and GitHub Release.
+4. Confirm the target version is not published, then create a Git tag and GitHub Release.
 5. Publish through PyPI Trusted Publishing.
 6. Verify the published package and documentation links.
