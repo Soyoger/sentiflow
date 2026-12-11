@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use SentiFlow in your research, please cite it using this metadata."
+title: "SentiFlow: Normalize streaming LLM tokens into natural-language sentences"
+type: software
+authors:
+  - name: "Soyoger"
+repository-code: "https://github.com/Soyoger/sentiflow"
+url: "https://github.com/Soyoger/sentiflow"
+license: MIT
+version: 1.0.0b0
+date-released: 2026-12-11
+keywords:
+  - streaming
+  - sentence segmentation
+  - markdown
+  - text-to-speech
+  - real-time translation

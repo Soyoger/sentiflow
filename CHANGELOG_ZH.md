@@ -1,0 +1,29 @@
+# 变更记录（简体中文）
+
+[English](CHANGELOG.md) | 简体中文
+
+> 本文件是 [CHANGELOG.md](CHANGELOG.md) 的中文本地化版本。
+
+本文件遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式。
+
+## [1.0.0 Beta] - 2026-12-11
+
+### Added
+
+- 新增中英文流式切分引擎，支持缩写与数字保护、首句两段式规则、字符/token/时间窗口、就近切分和 `hard_limit`。
+- 新增十档内置策略、同步/异步流 API，以及 `sentences()` / `asentences()` 便捷函数。
+- 新增增量 Markdown 解析，保护围栏代码与行内代码，并支持基础清理和块级输出。
+- 新增 `LanguageRegistry` 与 `FormatRegistry`，支持扩展语言配置和格式解析器。
+- 新增英文优先的文档与社区文件，并同步维护中文本地化版本。
+- 新增单元、功能与手工诊断测试，包含 1000 条双语功能语料，共 4098 项测试通过。
+
+### Changed
+
+- 统一要求 Python 3.10+，版本采用 PEP 440 的 `1.0.0b0`，源码注释使用英文，并采用模块化 `src/` 结构。
+- 新增 CI、覆盖率、Ruff、mypy、构建与 PyPI 发布工作流。
+
+### Fixed
+
+- 减少窗口策略在标点边界处输出孤立纯标点片段的情况；窗口上限触发的强制切分仍可能单独切出标点，末尾标点由 `flush()` 保证保留。
+
+[1.0.0 Beta]: https://github.com/Soyoger/sentiflow/releases/tag/v1.0.0b0

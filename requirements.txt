@@ -1,0 +1,4 @@
+# Optional dependencies for the live LLM scripts under tests/llm/.
+# Install the local package separately with: python -m pip install -e .
+openai>=1.0
+python-dotenv>=1.0

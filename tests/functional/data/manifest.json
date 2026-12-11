@@ -1,0 +1,42 @@
+{
+  "category_counts": {
+    "en": {
+      "animals": 42,
+      "astronomy": 42,
+      "attractions": 41,
+      "computers": 41,
+      "geography": 42,
+      "history": 42,
+      "nature": 42,
+      "people": 42,
+      "plants": 41,
+      "scenery": 42,
+      "time": 41,
+      "universities": 42
+    },
+    "zh": {
+      "animals": 42,
+      "astronomy": 42,
+      "attractions": 41,
+      "computers": 41,
+      "geography": 42,
+      "history": 42,
+      "nature": 42,
+      "people": 42,
+      "plants": 41,
+      "scenery": 42,
+      "time": 41,
+      "universities": 42
+    }
+  },
+  "format": "sentiflow-functional-corpus-v1",
+  "language_counts": {
+    "en": 500,
+    "zh": 500
+  },
+  "max_chars": 424,
+  "min_chars": 100,
+  "pair_count": 500,
+  "record_count": 1000,
+  "source": "synthetic introductions generated from a curated bilingual topic catalog"
+}

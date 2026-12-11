@@ -1,0 +1,40 @@
+name: Feature request
+description: Suggest a new capability or improvement
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please describe the problem first, then the smallest API or behavior that would solve it.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What are you trying to do, and what is currently difficult?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: textarea
+    id: examples
+    attributes:
+      label: Example input and expected output
+      render: text
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Impact
+      options:
+        - label: This changes public API or default behavior
+        - label: This adds a new strategy
+        - label: This affects Markdown parsing
+        - label: This affects performance or memory

@@ -1,0 +1,53 @@
+name: Bug report
+description: Report a reproducible problem with SentiFlow
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please do not include secrets or private data.
+  - type: input
+    id: version
+    attributes:
+      label: SentiFlow version
+      description: Output of `python -c "import sentiflow; print(sentiflow.__version__)"`
+      placeholder: 0.1.0.dev0
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version and OS
+      placeholder: Python 3.11 on Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: tokens
+    attributes:
+      label: Input token sequence
+      description: Paste the exact list or generator chunks that reproduce the problem.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected output
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual output or traceback
+    validations:
+      required: true
+  - type: textarea
+    id: strategy
+    attributes:
+      label: Strategy and options
+      description: Include the strategy name or full Strategy/WindowStrategy configuration.
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context

@@ -1,0 +1,111 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sentiflow"
+version = "1.0.0b0"
+description = "Normalize streaming LLM tokens into natural-language sentences and Markdown blocks."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Soyoger", email = "soyoger@gmail.com" }]
+maintainers = [{ name = "Soyoger" }]
+keywords = [
+    "streaming",
+    "sentences",
+    "token",
+    "markdown",
+    "tts",
+    "translation",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "build>=1.2",
+    "hypothesis>=6.100",
+    "mypy>=1.11,<2",
+    "openai>=1.0",
+    "python-dotenv>=1.0",
+    "pytest>=7.4",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=4.1",
+    "ruff>=0.6",
+    "twine>=5.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Soyoger/sentiflow"
+Documentation = "https://github.com/Soyoger/sentiflow/tree/main/docs"
+Repository = "https://github.com/Soyoger/sentiflow"
+Issues = "https://github.com/Soyoger/sentiflow/issues"
+Changelog = "https://github.com/Soyoger/sentiflow/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sentiflow"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/docs",
+    "/README.md",
+    "/README_ZH.md",
+    "/LICENSE",
+    "/NOTICE.md",
+    "/CITATION.cff",
+    "/CHANGELOG.md",
+    "/CHANGELOG_ZH.md",
+    "/CONTRIBUTING.md",
+    "/CONTRIBUTING_ZH.md",
+    "/CODE_OF_CONDUCT.md",
+    "/SECURITY.md",
+    "/SECURITY_ZH.md",
+    "/AGENT.md",
+    "/AGENT_ZH.md",
+    "/.env.example",
+    "/requirements.txt",
+    "/pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src/sentiflow"]
+show_error_codes = true
+pretty = true
+
+[tool.coverage.run]
+branch = true
+source = ["sentiflow"]
+
+[tool.coverage.report]
+show_missing = true
