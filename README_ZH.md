@@ -17,6 +17,8 @@
 
 直接把这些片段吐到 UI、TTS 或翻译管道里，会出现半句话、断在标点中间、Markdown 语法被截断等问题。SentiFlow 在中间加一层缓冲，只在**语义完整的句子边界**处向外输出，让下游拿到的是能直接读、直接播、直接翻译的完整句子。
 
+![逐 token 输出与按句输出的对比](images/token-vs-sentence.png)
+
 ## 特性
 
 - **句子级切分**：缓存 token，按策略在标点处输出完整片段；`default` 全程认六类标点，`first_fast` 系列首句保留富标点、后续只认句末标点
@@ -101,9 +103,17 @@ for sentence in sentences(llm_client.stream(prompt)):
     print(sentence, end="")
 ```
 
+## 工作原理
+
+每次 `feed()` 都经过同一条流水线：格式解析、边界扫描、策略裁决、输出缓冲和流门面。
+
+![SentiFlow 处理流水线](images/pipeline.png)
+
 ## 切分规则
 
 SentiFlow 内置十档策略，分为两类。常规策略按标点断句，并可组合首句优先、长度上限、Markdown 处理和超时规则；Window 策略在字符数、token 数或时间阈值触发时输出。
+
+![十档内置策略总览](images/strategy-presets.png)
 
 ### 常规策略
 
@@ -158,6 +168,8 @@ SentiFlow 内置十档策略，分为两类。常规策略按标点断句，并�
 ## 相关项目对比
 
 这个需求已经有人做过，而且做得不浅。诚实地列在这里，方便你判断是否还需要 SentiFlow：
+
+![SentiFlow 在流式切分与文本切分工具中的定位](images/positioning.png)
 
 | 项目 | 语言 / 分发 | 流式分句 | Markdown / 代码块感知 | 说明 |
 | --- | --- | --- | --- | --- |
