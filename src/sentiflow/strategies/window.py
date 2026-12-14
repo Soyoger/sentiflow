@@ -6,7 +6,7 @@ from typing import Any
 
 from ..enums import Timing, WindowCut, WindowMode
 from ..errors import InvalidStrategyError, InvalidWindowError
-from .defaults import DEFAULT_CLOSERS, DEFAULT_TERMINATORS
+from .defaults import DEFAULT_CLOSERS
 from .validation import (
     coerce_char_set,
     coerce_word_set,
@@ -77,12 +77,16 @@ class WindowStrategy:
     Window strategies intentionally omit ``rest_max_length`` and top-level
     ``timeout``; all triggering dimensions live in ``window`` so the two
     strategy families cannot express ambiguous configurations.
+
+    Terminator sets default to empty: a window strategy cuts on thresholds
+    only, never on punctuation. Pass explicit marks through :meth:`replace`
+    when punctuation should still be able to cut before a threshold.
     """
 
     window: Window
     name: str = "custom_window"
-    first_terminators: frozenset[str] = DEFAULT_TERMINATORS
-    rest_terminators: frozenset[str] = DEFAULT_TERMINATORS
+    first_terminators: frozenset[str] = frozenset()
+    rest_terminators: frozenset[str] = frozenset()
     first_min_length: int = 0
     abbreviations: frozenset[str] = frozenset()
     protect_numbers: bool = True
@@ -100,12 +104,12 @@ class WindowStrategy:
         object.__setattr__(
             self,
             "first_terminators",
-            coerce_char_set("first_terminators", self.first_terminators),
+            coerce_char_set("first_terminators", self.first_terminators, allow_empty=True),
         )
         object.__setattr__(
             self,
             "rest_terminators",
-            coerce_char_set("rest_terminators", self.rest_terminators),
+            coerce_char_set("rest_terminators", self.rest_terminators, allow_empty=True),
         )
         object.__setattr__(
             self,

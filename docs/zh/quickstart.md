@@ -111,7 +111,7 @@ for sentence in sentences(text_deltas(), strategy="first_fast"):
 client.close()
 ```
 
-使用 DeepSeek 时，在上面的示例中设置 `OPENAI_API_KEY`、`OPENAI_BASE_URL=https://api.deepseek.com` 和 `OPENAI_MODEL=deepseek-chat`。仓库还在 `examples/deepseek/` 下提供了按需运行的中英文 DeepSeek 脚本，它们读取的是 `DEEPSEEK_*` 变量（见 [`.env.example`](../../.env.example)），详见[参与贡献](../../CONTRIBUTING_ZH.md#测试目录)。
+使用 DeepSeek 时，在上面的示例中设置 `OPENAI_API_KEY`、`OPENAI_BASE_URL=https://api.deepseek.com` 和 `OPENAI_MODEL=deepseek-chat`。仓库还在 `examples/en/` 与 `examples/zh/` 下提供了按需运行的英文与中文 DeepSeek 脚本，它们读取的是 `DEEPSEEK_*` 变量（见 [`.env.example`](../../.env.example)），详见[参与贡献](../../CONTRIBUTING_ZH.md#测试目录)。
 
 ## 选择策略
 
@@ -145,6 +145,8 @@ SentenceStream("window_hybrid")
 | `window_tokens` | token 上界 |
 | `window_time` | 累计时间上界 |
 | `window_hybrid` | 组合上界 |
+
+窗口策略不带标点：不看标点，只在阈值满足时切分。
 
 准确默认值见[参考手册 → 内置策略](reference.md#3-内置策略)。
 

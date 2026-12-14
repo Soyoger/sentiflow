@@ -55,6 +55,8 @@ bounded = WindowStrategy(
 stream = SentenceStream(bounded)
 ```
 
+`WindowStrategy` carries no terminators by default, so only thresholds cut. Pass `first_terminators` / `rest_terminators` when punctuation should cut earlier; with `WindowCut.NEAREST` and no terminators, cuts fall back to whitespace and then a hard cut.
+
 Use `WindowMode.ALL` only when every configured dimension must be satisfied.
 
 ## 3. Derive from a preset

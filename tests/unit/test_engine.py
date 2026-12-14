@@ -12,6 +12,7 @@ from sentiflow import (
     WindowMode,
     WindowStrategy,
     sentences,
+    strategies,
 )
 from sentiflow.engine import StreamingSplitEngine
 from sentiflow.formats import MarkdownFormatParser, PlainFormatParser
@@ -91,6 +92,24 @@ def test_window_direct_keeps_orphan_punctuation_with_next_text() -> None:
     assert stream.feed(".") == []
     assert stream.feed("Next") == []
     assert stream.flush() == [".Next"]
+
+
+def test_window_chars_ignores_punctuation() -> None:
+    stream = SentenceStream("window_chars")
+    text = "一二三，四五六。七八九，" * 4
+    outputs = stream.feed(text) + stream.flush()
+    assert [len(item) for item in outputs] == [30, 18]
+    assert "".join(outputs) == text
+
+
+def test_window_strategy_can_opt_back_into_punctuation() -> None:
+    strategy = strategies.window_chars.replace(
+        first_terminators=frozenset("。"),
+        rest_terminators=frozenset("。"),
+    )
+    stream = SentenceStream(strategy)
+    assert stream.feed("第一句。第二句") == ["第一句。"]
+    assert stream.flush() == ["第二句"]
 
 
 def test_window_tokens_defaults_to_feed_count() -> None:

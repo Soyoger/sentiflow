@@ -158,6 +158,16 @@ nearest = strategies.window_chars.replace(window_cut=WindowCut.NEAREST)
 stream = SentenceStream(nearest)
 ```
 
+窗口策略不带标点，标点不会触发切分，`NEAREST` 会退化为空白边界，再退化为硬切。需要语义边界时显式加回标点：
+
+```python
+marked = strategies.window_chars.replace(
+    first_terminators=frozenset("。！？.!?"),
+    rest_terminators=frozenset("。！？.!?"),
+    window_cut=WindowCut.NEAREST,
+)
+```
+
 ## 4. 生命周期
 
 | 方法 | 用途 |

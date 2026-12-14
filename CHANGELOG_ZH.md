@@ -6,6 +6,13 @@
 
 本文件遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式。
 
+## [未发布]
+
+### Changed
+
+- 窗口策略不再按标点切分。`WindowStrategy` 的标点集默认为空，`window_chars`、`window_tokens`、`window_time`、`window_hybrid` 只在阈值满足时切分。需要标点提前切分时，通过 `replace()` 传入 `first_terminators` / `rest_terminators`。
+- `window_time` 的默认窗口由 `Window(max_wait=1.0)` 改为 `Window(max_wait=0.1)`。
+
 ## [1.0.0] - 2026-12-11
 
 ### Added

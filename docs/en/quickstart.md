@@ -111,7 +111,7 @@ for sentence in sentences(text_deltas(), strategy="first_fast"):
 client.close()
 ```
 
-For DeepSeek, set `OPENAI_API_KEY`, `OPENAI_BASE_URL=https://api.deepseek.com`, and `OPENAI_MODEL=deepseek-chat` in the snippet above. The repository also includes opt-in Chinese and English DeepSeek scripts under `examples/deepseek/`; they read `DEEPSEEK_*` variables instead (see [`.env.example`](../../.env.example)) and are documented in [Contributing](../../CONTRIBUTING.md#test-layout).
+For DeepSeek, set `OPENAI_API_KEY`, `OPENAI_BASE_URL=https://api.deepseek.com`, and `OPENAI_MODEL=deepseek-chat` in the snippet above. The repository also includes opt-in Chinese and English DeepSeek scripts under `examples/en/` and `examples/zh/`; they read `DEEPSEEK_*` variables instead (see [`.env.example`](../../.env.example)) and are documented in [Contributing](../../CONTRIBUTING.md#test-layout).
 
 ## Choose a strategy
 
@@ -145,6 +145,8 @@ SentenceStream("window_hybrid")
 | `window_tokens` | You need a token bound |
 | `window_time` | You need an elapsed-time bound |
 | `window_hybrid` | You need combined bounds |
+
+Window strategies carry no terminators: they ignore punctuation and cut only when a threshold is reached.
 
 See [Reference → Built-in strategies](reference.md#3-built-in-strategies) for exact defaults.
 

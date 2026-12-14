@@ -19,8 +19,6 @@ Piping those fragments straight into a UI, a TTS engine, or a translation servic
 
 ![Token-by-token delivery versus sentence-by-sentence delivery](images/token-vs-sentence.png)
 
-**Documentation**: [soyoger.github.io/sentiflow](https://soyoger.github.io/sentiflow/) — quickstart, all ten strategies, API reference, extension guide, and design notes, in English and 简体中文.
-
 ## Features
 
 - **Sentence-level segmentation**: buffers tokens and emits at punctuation according to a strategy; `default` accepts six marks throughout, the `first_fast` variants keep rich punctuation for the first sentence and switch to sentence-final marks afterwards

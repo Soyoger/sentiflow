@@ -162,8 +162,8 @@ class Strategy:
 class WindowStrategy:
     window: Window
     name: str = "custom_window"
-    first_terminators: frozenset[str] = DEFAULT_TERMINATORS
-    rest_terminators: frozenset[str] = DEFAULT_TERMINATORS
+    first_terminators: frozenset[str] = frozenset()
+    rest_terminators: frozenset[str] = frozenset()
     first_min_length: int = 0
     abbreviations: frozenset[str] = frozenset()
     protect_numbers: bool = True
@@ -176,6 +176,8 @@ class WindowStrategy:
 ```
 
 `WindowStrategy` 不包含 `rest_max_length` 或顶层 `timeout`。空闲时间使用 `Window(timeout=...)`。
+
+标点集默认为空，窗口策略只按阈值切分，不会因标点提前切。需要标点提前切分时，用 `replace()` 显式传入标点。
 
 ### 文本处理开关
 
@@ -213,10 +215,10 @@ def replace(self, **changes: object) -> WindowStrategy: ...
 | --- | --- | --- | --- |
 | `window_chars` | `Window(chars=30)` | `direct` | `confirmed` |
 | `window_tokens` | `Window(tokens=20)` | `direct` | `confirmed` |
-| `window_time` | `Window(max_wait=1.0)` | `direct` | `confirmed` |
+| `window_time` | `Window(max_wait=0.1)` | `direct` | `confirmed` |
 | `window_hybrid` | `Window(chars=30, tokens=20, max_wait=1.0, mode="any")` | `direct` | `confirmed` |
 
-标点可以提前切分；窗口条件满足时强制触发切分。
+窗口策略不带标点，只有阈值触发切分；窗口条件满足时强制切分。需要标点提前切分时，用 `replace()` 显式传入标点。
 
 ## 4. 切点选择
 
@@ -235,6 +237,8 @@ def replace(self, **changes: object) -> WindowStrategy: ...
 3. 在限制点硬切。
 
 对于数字、URL 和版本号，`nearest` 最多将阈值放宽两次，每次 25%，且不超过 `hard_limit`。
+
+没有标点集时，`nearest` 退化为空白边界，再退化为硬切。
 
 常规 `Strategy.rest_max_length` 固定使用 `nearest` 语义。
 

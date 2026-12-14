@@ -46,7 +46,8 @@ tests/
 ├── functional/    # 1000 条中英文语料与同步/异步功能测试
 └── manual/        # 中英文样例的十档策略输出诊断测试
 examples/
-└── deepseek/      # 中英文 DeepSeek 真实调用集成脚本（按需运行）
+├── en/            # 每个内置策略一个英文 DeepSeek 脚本（按需运行）
+└── zh/            # 每个内置策略一个中文 DeepSeek 脚本（按需运行）
 ```
 
 查看中英文样例在十档策略下的实际输出：
@@ -55,13 +56,13 @@ examples/
 python -m pytest tests/manual -s -rxX
 ```
 
-`examples/deepseek/` 下的脚本会发起真实网络请求，默认 pytest 不会收集它们，CI 也不会执行。脚本会自动加载仓库根目录的 `.env`；已导出的环境变量优先级更高。请将 `.env.example` 复制为 `.env` 并填写凭据。如果不需要完整开发依赖，可以安装本地包，并通过 `requirements.txt` 安装脚本依赖：
+`examples/en/` 与 `examples/zh/` 下的脚本会发起真实网络请求，默认 pytest 不会收集它们，CI 也不会执行。每个内置策略各有一个脚本，每种语言十个。脚本会自动加载仓库根目录的 `.env`；已导出的环境变量优先级更高。请将 `.env.example` 复制为 `.env` 并填写凭据。如果不需要完整开发依赖，可以安装本地包，并通过 `requirements.txt` 安装示例、文档与发布依赖：
 
 ```powershell
 python -m pip install -e .
 python -m pip install -r requirements.txt
-python examples/deepseek/deepseek_chat_zh.py
-python examples/deepseek/deepseek_chat_en.py
+python examples/zh/deepseek_default_strategy.py
+python examples/en/deepseek_default_strategy.py
 ```
 
 其中 `DEEPSEEK_API_KEY` 必填。不要提交 `.env` 文件或真实凭据。

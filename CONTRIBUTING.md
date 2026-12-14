@@ -44,7 +44,8 @@ tests/
 ├── functional/    # 1000 Chinese/English records with sync/async streaming tests
 └── manual/        # Ten-strategy diagnostics for Chinese and English samples
 examples/
-└── deepseek/      # Opt-in live DeepSeek integrations for Chinese and English
+├── en/            # One live DeepSeek script per built-in strategy (English)
+└── zh/            # One live DeepSeek script per built-in strategy (Chinese)
 ```
 
 Print the actual output for all ten strategies:
@@ -53,13 +54,13 @@ Print the actual output for all ten strategies:
 python -m pytest tests/manual -s -rxX
 ```
 
-The `examples/deepseek/` scripts make real network calls and are not collected by the default pytest run or executed in CI. They load the repository-root `.env` automatically; exported environment variables take precedence. Copy `.env.example` to `.env` and fill in your credentials. If you do not need the full development extra, install the local package and script dependencies from `requirements.txt`:
+The `examples/en/` and `examples/zh/` scripts make real network calls and are not collected by the default pytest run or executed in CI. There is one script per built-in strategy, ten in each language. They load the repository-root `.env` automatically; exported environment variables take precedence. Copy `.env.example` to `.env` and fill in your credentials. If you do not need the full development extra, install the local package and the example, documentation, and publishing dependencies from `requirements.txt`:
 
 ```powershell
 python -m pip install -e .
 python -m pip install -r requirements.txt
-python examples/deepseek/deepseek_chat_zh.py
-python examples/deepseek/deepseek_chat_en.py
+python examples/zh/deepseek_default_strategy.py
+python examples/en/deepseek_default_strategy.py
 ```
 
 `DEEPSEEK_API_KEY` is required. Never commit `.env` files or real credentials.

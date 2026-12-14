@@ -19,8 +19,6 @@
 
 ![逐 token 输出与按句输出的对比](images/token-vs-sentence.png)
 
-**文档站**：[soyoger.github.io/sentiflow/zh](https://soyoger.github.io/sentiflow/zh/) —— 快速开始、十档策略、参考手册、扩展指南与设计说明，中英双语。
-
 ## 特性
 
 - **句子级切分**：缓存 token，按策略在标点处输出完整片段；`default` 全程认六类标点，`first_fast` 系列首句保留富标点、后续只认句末标点

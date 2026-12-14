@@ -13,14 +13,23 @@ def validate_name(name: str) -> str:
     return name
 
 
-def coerce_char_set(name: str, value: frozenset[str]) -> frozenset[str]:
-    """Normalize a terminator or closer set to single-character strings."""
+def coerce_char_set(
+    name: str,
+    value: frozenset[str],
+    *,
+    allow_empty: bool = False,
+) -> frozenset[str]:
+    """Normalize a terminator or closer set to single-character strings.
+
+    ``allow_empty`` exists for window strategies, which cut on thresholds
+    instead of punctuation and therefore need a way to opt out of marks.
+    """
 
     try:
         items = frozenset(value)
     except TypeError as exc:
         raise InvalidStrategyError(f"{name} must be a set of characters") from exc
-    if not items:
+    if not items and not allow_empty:
         raise InvalidStrategyError(f"{name} cannot be empty")
     if any(not isinstance(item, str) or len(item) != 1 for item in items):
         raise InvalidStrategyError(f"{name} must contain single characters")

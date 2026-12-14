@@ -92,7 +92,7 @@ src/sentiflow/
 
 这是与“全流使用同一套规则”的切分器之间的主要行为差异。
 
-## 6. 两类策略
+## 6. 两类策略与内置预设
 
 ### 常规 `Strategy`
 
@@ -102,7 +102,227 @@ src/sentiflow/
 
 使用显式 `Window` 和 `window_cut`，不包含 `rest_max_length` 或顶层 `timeout`。
 
+标点集默认为空，只按阈值切分；标点需要通过 `replace()` 显式开启。
+
 这种划分避免常规策略携带无意义的 `window=None`，让常规 API 更小。
+
+### 十档内置预设
+
+`strategies` 恰好提供十档预设：六档常规 `Strategy`，四档 `WindowStrategy`。每档预设都是不可变实例，用 `replace()` 派生变体不会修改预设本身。名称通过 `strategies.get(name)` 解析，未知名称抛 `StrategyNotFoundError`。
+
+| 预设 | 家族 | 切分依据 | 上界 |
+| --- | --- | --- | --- |
+| `default` | 常规 | 中英标点 | 仅 `hard_limit` |
+| `standard` | 常规 | 中英标点加多语言标点 | 仅 `hard_limit` |
+| `standard_markdown` | 常规 | 同 `standard` | 仅 `hard_limit` |
+| `first_fast` | 常规 | 首段丰富标点，后续仅句末标点 | 仅 `hard_limit` |
+| `first_fast_capped` | 常规 | 同 `first_fast` | `first_min_length=4`、`rest_max_length=30` |
+| `tts` | 常规 | 同 `first_fast_capped`，eager | `first_min_length=4`、`rest_max_length=30`、`timeout=0.5` |
+| `window_chars` | 窗口 | 仅阈值 | `chars=30` |
+| `window_tokens` | 窗口 | 仅阈值 | `tokens=20` |
+| `window_time` | 窗口 | 仅阈值 | `max_wait=0.1` |
+| `window_hybrid` | 窗口 | 仅阈值 | `chars=30`、`tokens=20`、`max_wait=1.0` |
+
+### 共用规则集
+
+| 名称 | 字符 | 来源 |
+| --- | --- | --- |
+| `DEFAULT_TERMINATORS` | `，。？！：；,.?!:;` | `zh` 与 `en` 语言配置的并集 |
+| `SENTENCE_FINAL_TERMINATORS` | `。？！.!?` | 同一批语言配置的句末标点 |
+| `MULTILINGUAL_TERMINATORS` | `｡؟۔।॥።։។။།` | 尚无内置语言配置的书写系统的句末标点 |
+| `DEFAULT_CLOSERS` | `”’）》」』】` 与 `"')]}` | 同一批语言配置的收尾符 |
+
+所有配置了标点集的预设共用以下边界规则：
+
+- 边界会吸收该标点，以及紧随其后的标点和收尾符。
+- `.` 后面紧跟字母或数字时不是边界；缩写或 URL 内部的 `.` 也不是边界。
+- 启用 `protect_numbers` 时，夹在两个数字之间的 `,` 或 `.` 不是边界。
+- 行首的有序列表标记（`1.` 或 `1)`）不是边界。
+- `confirmed` 时序下，位于缓冲末尾的句末标点暂不算确定边界；`eager` 会立即输出。
+- `flush()` 是唯一可以忽略所有上限和原子块的路径，并会复位首段状态。
+
+### 十档预设的共用默认值
+
+| 字段 | 默认值 | 含义 |
+| --- | --- | --- |
+| `protect_numbers` | `True` | 数字之间的 `,` 或 `.` 不会被切开 |
+| `closers` | `DEFAULT_CLOSERS` | 收尾引号和括号与它闭合的片段保持在一起 |
+| `abbreviations` | `frozenset()` | 除非预设显式开启，否则不豁免缩写 |
+| `strip_markdown` | `False` | 保留 Markdown 语法 |
+| `merge_list_markers` | `False` | 列表标记可能单独成为一段 |
+| `preserve_code` | `True` | 围栏代码块和行内代码保持原子性 |
+| `timing` | `Timing.CONFIRMED` | 句末标点等待后续上下文 |
+
+`hard_limit`（默认 4096）对所有预设生效，包括没有其他上限的预设。`strip_markdown`、`merge_list_markers`、`preserve_code` 只在 Markdown 流上生效。
+
+### 常规预设
+
+#### `default`
+
+```python
+default = Strategy(name="default")
+```
+
+- 首段和后续段都用 `DEFAULT_TERMINATORS`，全流同一套规则。
+- 没有 `first_min_length`、`rest_max_length`、`timeout`：只有 `hard_limit` 能强制切分。
+- 片段长度完全由标点决定，随输入变化。
+- 适用于一套统一标点规则就够用的场景。
+
+#### `standard`
+
+```python
+standard = Strategy(
+    name="standard",
+    first_terminators=DEFAULT_TERMINATORS | MULTILINGUAL_TERMINATORS,
+    rest_terminators=DEFAULT_TERMINATORS | MULTILINGUAL_TERMINATORS,
+)
+```
+
+- 在两个阶段都追加 10 个来自尚无内置语言配置的书写系统的句末标点。
+- 没有这些标点时，这类文字没有候选边界，只能等到 `hard_limit` 或 `flush()`。
+- 其余与 `default` 相同：没有长度或时间上界。
+- 适用于中英与其他文字混排的多语言流。
+
+#### `standard_markdown`
+
+```python
+standard_markdown = standard.replace(
+    name="standard_markdown",
+    abbreviations=EN_PROFILE.abbreviations,
+    strip_markdown=True,
+    merge_list_markers=True,
+)
+```
+
+- 标点集与 `standard` 相同，额外加入英文缩写表，因此 `dr.`、`e.g.`、`u.s.` 不会触发切分。
+- `strip_markdown=True` 会去除输出文本中的 Markdown 语法，这是文本守恒的既定例外。
+- `merge_list_markers=True` 会去掉列表标记但保留缩进，标记不会单独成段。
+- `preserve_code=True` 在清理语法的同时保留围栏代码块和行内代码。
+- 适用于以纯文本渲染的 Markdown 模型输出。
+
+#### `first_fast`
+
+```python
+first_fast = Strategy(name="first_fast", rest_terminators=SENTENCE_FINAL_TERMINATORS)
+```
+
+- 首段使用 `DEFAULT_TERMINATORS`，第一个逗号或冒号就能放出开头文本。
+- 后续段只用 `。？！.!?`，保持语义完整。
+- 没有长度或时间上界；`flush()` 之后下一轮重新应用首段规则。
+- 适用于首字延迟比早期粒度更重要的场景。
+
+#### `first_fast_capped`
+
+```python
+first_fast_capped = first_fast.replace(
+    name="first_fast_capped",
+    first_min_length=4,
+    rest_max_length=30,
+)
+```
+
+- `first_min_length=4` 要求首个边界落在偏移 4 或之后，避免一两个字符的开场单独输出。
+- `rest_max_length=30` 在后续段缓冲超过 30 字符时强制切分；首段不受影响。
+- 强制切分固定使用 `nearest`：先标点，再空白，最后硬切。数字、版本号和 URL 最多可把偏移外推两次，每次 25%。
+- 适用于字幕和语音场景，长段无标点文本仍需有界。
+
+#### `tts`
+
+```python
+tts = first_fast_capped.replace(
+    name="tts",
+    strip_markdown=True,
+    preserve_code=False,
+    timeout=0.5,
+    timing=Timing.EAGER,
+)
+```
+
+- 继承 `first_min_length=4`、`rest_max_length=30` 和两段式标点。
+- `timing=EAGER` 在看到已配置标点时立即输出，不等后续上下文；下一个 token 才到的收尾引号会落到后一段。
+- `timeout=0.5` 在半秒没有新输入时放出待处理文本，放出时仍通过 `nearest` 优先标点。
+- `strip_markdown=True` 配合 `preserve_code=False`，Markdown 语法和代码内容都会被去除，因为语音不该朗读标记或代码。
+- 适用于实时语音合成。
+
+### 窗口预设
+
+四档都是 `WindowStrategy`，`window_cut=WindowCut.DIRECT`，标点集为空，且都没有 `rest_max_length` 或顶层 `timeout`。只有阈值能切分：direct 切点取 `max(1, limit)`，刻意绕过标点、空白和原子保护。`flush()` 仍然放出尾部残句。
+
+#### `window_chars`
+
+```python
+window_chars = WindowStrategy(
+    name="window_chars",
+    window=Window(chars=30),
+    window_cut=WindowCut.DIRECT,
+)
+```
+
+- 缓冲达到 30 字符即输出，切点就是偏移 30。
+- 分块无关：同一段文本无论怎么分块，输出片段都相同。
+- 可能把单词、数字或 URL 切成两半。
+- 适用于固定字符预算比单词完整性更重要的场景。
+
+#### `window_tokens`
+
+```python
+window_tokens = WindowStrategy(
+    name="window_tokens",
+    window=Window(tokens=20),
+    window_cut=WindowCut.DIRECT,
+)
+```
+
+- token 计数达到 20 时触发。未注入 `token_counter` 时，计数是上次输出以来的非空 `feed()` 次数，切点是整个缓冲，因此片段长度取决于分块方式。
+- 注入 `token_counter` 后，阈值会通过一个小型词法切分映射回字符偏移，切点保持确定且分块无关。
+- 适用于下游按 token 计费或限速的场景。
+
+#### `window_time`
+
+```python
+window_time = WindowStrategy(
+    name="window_time",
+    window=Window(max_wait=0.1),
+    window_cut=WindowCut.DIRECT,
+)
+```
+
+- 缓冲非空累计满 100 毫秒后输出整个缓冲。
+- `max_wait` 度量缓冲年龄而非空闲时间，因此持续输入的流也大致每 100 毫秒输出一次。
+- 定时器在 `feed()` 和 `flush_due()` 中评估；生产者停止输入时，需要 `flush_due()` 或 `flush()` 才能放出文本。
+- 适用于片段长度可变但延迟敏感的 UI。
+
+#### `window_hybrid`
+
+```python
+window_hybrid = WindowStrategy(
+    name="window_hybrid",
+    window=Window(chars=30, tokens=20, max_wait=1.0),
+    window_cut=WindowCut.DIRECT,
+)
+```
+
+- 默认 `WindowMode.ANY`，任一维度满足即触发：30 字符、20 token 或 1 秒，谁先到谁生效。
+- 切点取按 `chars`、`tokens`、`max_wait`、`timeout` 稳定顺序第一个触发的维度。
+- `replace(window=Window(chars=30, tokens=20, max_wait=1.0, mode=WindowMode.ALL))` 要求所有维度都满足，并取最后一个触发维度的偏移。
+- 适合作为通用上界：负载高时片段短，流停滞时有时间兜底。
+
+### 派生变体
+
+```python
+from sentiflow import Window, WindowCut, strategies
+
+short = strategies.window_chars.replace(window=Window(chars=20))
+marked = strategies.window_chars.replace(
+    first_terminators=frozenset("。！？.!?"),
+    rest_terminators=frozenset("。！？.!?"),
+    window_cut=WindowCut.NEAREST,
+)
+```
+
+- `replace()` 会重新校验并返回新的不可变实例，预设本身不会被修改。
+- 给窗口策略补回标点集就重新启用标点切分，此时 `nearest` 依次退化为标点、空白、硬切。
+- 两个家族不能混用：`Strategy` 没有 `window`，`WindowStrategy` 没有 `rest_max_length` 和顶层 `timeout`。
 
 ## 7. 窗口维度
 
@@ -124,6 +344,8 @@ src/sentiflow/
 1. 最近标点和收尾符。
 2. 空白或 token 边界。
 3. 硬切。
+
+没有标点集时，`nearest` 退化为空白边界，再退化为硬切。
 
 常规 `rest_max_length` 固定使用 `nearest`。
 
@@ -155,6 +377,8 @@ src/sentiflow/
 2. 原子块完整性。
 3. 窗口、`rest_max_length` 和 `hard_limit`。
 4. 句子标点。
+
+窗口预设不配置标点，第 4 条对它们不生效。
 
 ## 10. 生命周期与并发
 
@@ -208,6 +432,7 @@ EMPTY → BUFFERING → EMPTY
 | `first_min_length=4` | 避免过短开场，同时让常见首句快速输出 |
 | `rest_max_length=30` | 适合语音和字幕片段 |
 | 窗口默认 `direct` | 上界确定、处理成本低 |
+| 窗口预设不带标点 | 窗口语义是纯上界截取，标点会让片段长度不可预测 |
 | 不提供全局可变策略注册表 | 避免共享状态和跨请求意外修改 |
 
 ## 14. 测试策略

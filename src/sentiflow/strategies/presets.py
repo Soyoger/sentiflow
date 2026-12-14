@@ -51,8 +51,9 @@ class _BuiltinStrategies:
         timeout=0.5,
         timing=Timing.EAGER,
     )
-    # Window presets use DIRECT by default; callers opt into NEAREST with
-    # replace(window_cut=WindowCut.NEAREST) when semantic boundaries matter.
+    # Window presets carry no terminators, so only thresholds cut. Callers opt
+    # into NEAREST with replace(window_cut=WindowCut.NEAREST), or restore
+    # punctuation with replace(rest_terminators=...), when boundaries matter.
     window_chars = WindowStrategy(
         name="window_chars",
         window=Window(chars=30),
@@ -65,7 +66,7 @@ class _BuiltinStrategies:
     )
     window_time = WindowStrategy(
         name="window_time",
-        window=Window(max_wait=1.0),
+        window=Window(max_wait=0.1),
         window_cut=WindowCut.DIRECT,
     )
     window_hybrid = WindowStrategy(

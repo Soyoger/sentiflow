@@ -162,8 +162,8 @@ class Strategy:
 class WindowStrategy:
     window: Window
     name: str = "custom_window"
-    first_terminators: frozenset[str] = DEFAULT_TERMINATORS
-    rest_terminators: frozenset[str] = DEFAULT_TERMINATORS
+    first_terminators: frozenset[str] = frozenset()
+    rest_terminators: frozenset[str] = frozenset()
     first_min_length: int = 0
     abbreviations: frozenset[str] = frozenset()
     protect_numbers: bool = True
@@ -176,6 +176,8 @@ class WindowStrategy:
 ```
 
 `WindowStrategy` does not contain `rest_max_length` or a top-level `timeout`. Use `Window(timeout=...)` for idle time.
+
+Terminator sets default to empty, so a window strategy cuts on thresholds only and never on punctuation. Pass marks through `replace()` when punctuation should still be able to cut earlier.
 
 ### Text-handling flags
 
@@ -213,10 +215,10 @@ The six default marks are `，` `。` `？` `！` `：` `；` and `,` `.` `?` `!
 | --- | --- | --- | --- |
 | `window_chars` | `Window(chars=30)` | `direct` | `confirmed` |
 | `window_tokens` | `Window(tokens=20)` | `direct` | `confirmed` |
-| `window_time` | `Window(max_wait=1.0)` | `direct` | `confirmed` |
+| `window_time` | `Window(max_wait=0.1)` | `direct` | `confirmed` |
 | `window_hybrid` | `Window(chars=30, tokens=20, max_wait=1.0, mode="any")` | `direct` | `confirmed` |
 
-Punctuation may cut before a window triggers. A window forces a cut when its condition is reached.
+Window strategies carry no terminators, so only thresholds cut. A window forces a cut when its condition is reached; add marks with `replace()` to let punctuation cut earlier.
 
 ## 4. Cut selection
 
@@ -235,6 +237,8 @@ Within `buffer[:limit]`, selects a cut in this order:
 3. Hard cut at the limit.
 
 For numbers, URLs, and version strings, `nearest` may relax the threshold by 25% up to twice per buffer, never beyond `hard_limit`.
+
+Without terminators, `nearest` falls back to whitespace and then a hard cut.
 
 Regular `Strategy.rest_max_length` always uses `nearest` semantics.
 

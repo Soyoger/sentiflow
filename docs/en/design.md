@@ -92,7 +92,7 @@ The `first_fast` family optimizes time-to-first-output while keeping later segme
 
 This is the main behavioral difference from splitters that apply one rule set to the entire stream.
 
-## 6. Strategy families
+## 6. Strategy families and built-in presets
 
 ### Regular `Strategy`
 
@@ -102,7 +102,227 @@ Use punctuation, `rest_max_length`, and top-level `timeout`. No `window` field i
 
 Use an explicit `Window` and `window_cut`. No `rest_max_length` or top-level `timeout` is present.
 
+Terminator sets are empty by default, so only thresholds cut. Punctuation is opt-in through `replace()`.
+
 The split avoids an ineffective `window=None` state and keeps regular APIs small.
+
+### The ten built-in presets
+
+`strategies` exposes exactly ten presets: six regular `Strategy` values and four `WindowStrategy` values. Each preset is a frozen instance, so `replace()` derives a variant without mutating the preset. Names resolve through `strategies.get(name)`; an unknown name raises `StrategyNotFoundError`.
+
+| Preset | Family | Cuts on | Bounds |
+| --- | --- | --- | --- |
+| `default` | Regular | zh+en terminators | `hard_limit` only |
+| `standard` | Regular | zh+en terminators plus multilingual marks | `hard_limit` only |
+| `standard_markdown` | Regular | Same as `standard` | `hard_limit` only |
+| `first_fast` | Regular | Rich first segment, sentence-final later | `hard_limit` only |
+| `first_fast_capped` | Regular | Same as `first_fast` | `first_min_length=4`, `rest_max_length=30` |
+| `tts` | Regular | Same as `first_fast_capped`, eager | `first_min_length=4`, `rest_max_length=30`, `timeout=0.5` |
+| `window_chars` | Window | Thresholds only | `chars=30` |
+| `window_tokens` | Window | Thresholds only | `tokens=20` |
+| `window_time` | Window | Thresholds only | `max_wait=0.1` |
+| `window_hybrid` | Window | Thresholds only | `chars=30`, `tokens=20`, `max_wait=1.0` |
+
+### Shared rule sets
+
+| Name | Characters | Origin |
+| --- | --- | --- |
+| `DEFAULT_TERMINATORS` | `，。？！：；,.?!:;` | Union of the `zh` and `en` profiles |
+| `SENTENCE_FINAL_TERMINATORS` | `。？！.!?` | Sentence-final marks of the same profiles |
+| `MULTILINGUAL_TERMINATORS` | `｡؟۔।॥።։។။།` | Sentence-final marks of scripts without a built-in profile |
+| `DEFAULT_CLOSERS` | `”’）》」』】` and `"')]}` | Closers of the same profiles |
+
+Boundary rules shared by every preset that configures terminators:
+
+- A boundary absorbs the terminator plus any immediately following terminators and closers.
+- A `.` followed by an alphanumeric character is not a boundary, and neither is a `.` inside an abbreviation or a URL.
+- With `protect_numbers`, a `,` or `.` between two digits is not a boundary.
+- An ordered-list marker (`1.` or `1)`) at line start is not a boundary.
+- Under `confirmed` timing, a sentence-final mark at the very end of the buffer is not yet definitive; `eager` emits it immediately.
+- `flush()` is the only path that ignores every limit and atomic block, and it resets the first-segment state.
+
+### Defaults shared by all ten presets
+
+| Field | Default | Meaning |
+| --- | --- | --- |
+| `protect_numbers` | `True` | Digits around `,` or `.` stay in one segment |
+| `closers` | `DEFAULT_CLOSERS` | Closing quotes and brackets stay with the segment they close |
+| `abbreviations` | `frozenset()` | No abbreviation exemption unless a preset opts in |
+| `strip_markdown` | `False` | Markdown syntax is preserved |
+| `merge_list_markers` | `False` | List markers may be emitted on their own |
+| `preserve_code` | `True` | Fenced and inline code stay atomic |
+| `timing` | `Timing.CONFIRMED` | Sentence-final marks wait for trailing context |
+
+`hard_limit` (4096 by default) bounds every preset, including those with no other limit. `strip_markdown`, `merge_list_markers`, and `preserve_code` only take effect on Markdown streams.
+
+### Regular presets
+
+#### `default`
+
+```python
+default = Strategy(name="default")
+```
+
+- Both phases use `DEFAULT_TERMINATORS`, so the first and later segments follow one rule set.
+- No `first_min_length`, `rest_max_length`, or `timeout`: only `hard_limit` can force a cut.
+- Segment length is driven entirely by punctuation, so it varies with the input.
+- Use it when one uniform punctuation rule is enough.
+
+#### `standard`
+
+```python
+standard = Strategy(
+    name="standard",
+    first_terminators=DEFAULT_TERMINATORS | MULTILINGUAL_TERMINATORS,
+    rest_terminators=DEFAULT_TERMINATORS | MULTILINGUAL_TERMINATORS,
+)
+```
+
+- Adds ten sentence-final marks from scripts without a built-in profile to both phases.
+- Without those marks, a sentence in such a script has no candidate boundary and waits for `hard_limit` or `flush()`.
+- Otherwise identical to `default`: no length or time bound.
+- Use it for multilingual streams that mix zh/en with other scripts.
+
+#### `standard_markdown`
+
+```python
+standard_markdown = standard.replace(
+    name="standard_markdown",
+    abbreviations=EN_PROFILE.abbreviations,
+    strip_markdown=True,
+    merge_list_markers=True,
+)
+```
+
+- Same terminators as `standard`, plus the English abbreviation list, so `dr.`, `e.g.`, or `u.s.` does not cut.
+- `strip_markdown=True` removes Markdown syntax from emitted text; this is the documented exception to text conservation.
+- `merge_list_markers=True` drops the list marker while keeping its indentation, so a marker never becomes its own segment.
+- `preserve_code=True` keeps fenced and inline code intact while the surrounding syntax is stripped.
+- Use it for Markdown model output that is rendered as plain text.
+
+#### `first_fast`
+
+```python
+first_fast = Strategy(name="first_fast", rest_terminators=SENTENCE_FINAL_TERMINATORS)
+```
+
+- First segment: `DEFAULT_TERMINATORS`, so the first comma or colon can release the opening text.
+- Later segments: only `。？！.!?`, so segments stay semantically whole.
+- No length or time bound; `flush()` re-applies the first-segment rules to the next round.
+- Use it when time-to-first-output matters more than early granularity.
+
+#### `first_fast_capped`
+
+```python
+first_fast_capped = first_fast.replace(
+    name="first_fast_capped",
+    first_min_length=4,
+    rest_max_length=30,
+)
+```
+
+- `first_min_length=4` requires the first boundary to end at offset 4 or later, so a one- or two-character opening is not emitted alone.
+- `rest_max_length=30` forces a cut once a later segment buffers more than 30 characters; the first segment is not affected.
+- A forced cut always uses `nearest`: punctuation, then whitespace, then a hard cut. Numbers, version strings, and URLs may push the offset out by at most two relaxations of 25% each.
+- Use it for subtitles and speech, where long unpunctuated runs still need a bound.
+
+#### `tts`
+
+```python
+tts = first_fast_capped.replace(
+    name="tts",
+    strip_markdown=True,
+    preserve_code=False,
+    timeout=0.5,
+    timing=Timing.EAGER,
+)
+```
+
+- Inherits `first_min_length=4`, `rest_max_length=30`, and the two-phase terminators.
+- `timing=EAGER` emits as soon as a configured terminator appears, without waiting for trailing context; a closing quote that arrives in the next token lands in the following segment.
+- `timeout=0.5` releases pending text after half a second without input, and the release still prefers punctuation through `nearest`.
+- `strip_markdown=True` with `preserve_code=False` removes both Markdown syntax and code content, because speech should not read markup or code.
+- Use it for real-time speech synthesis.
+
+### Window presets
+
+All four are `WindowStrategy` with `window_cut=WindowCut.DIRECT` and empty terminator sets, and none of them has `rest_max_length` or a top-level `timeout`. Only thresholds cut: a direct cut uses `max(1, limit)` and deliberately bypasses punctuation, whitespace, and atom protection. `flush()` still releases the tail.
+
+#### `window_chars`
+
+```python
+window_chars = WindowStrategy(
+    name="window_chars",
+    window=Window(chars=30),
+    window_cut=WindowCut.DIRECT,
+)
+```
+
+- Emits as soon as the buffer holds 30 characters, at offset 30.
+- Chunk-boundary independent: the same text produces the same segments regardless of chunking.
+- Can split a word, number, or URL in half.
+- Use it when a fixed character budget matters more than word integrity.
+
+#### `window_tokens`
+
+```python
+window_tokens = WindowStrategy(
+    name="window_tokens",
+    window=Window(tokens=20),
+    window_cut=WindowCut.DIRECT,
+)
+```
+
+- Triggers when the token count reaches 20. Without a `token_counter`, the count is the number of non-empty `feed()` calls since the last emission and the offset is the whole buffer, so segment length depends on chunking.
+- With an injected `token_counter`, the threshold is mapped back to a character offset through a small lexical partition, which keeps the cut deterministic and chunk-boundary independent.
+- Use it when the consumer is paced or billed by token count.
+
+#### `window_time`
+
+```python
+window_time = WindowStrategy(
+    name="window_time",
+    window=Window(max_wait=0.1),
+    window_cut=WindowCut.DIRECT,
+)
+```
+
+- Emits the whole buffer once it has been non-empty for 100 ms.
+- `max_wait` measures buffer age, not idle time, so a continuously fed stream still emits roughly every 100 ms.
+- Timers are evaluated in `feed()` and `flush_due()`; a producer that stops feeding needs `flush_due()` or `flush()` to release text.
+- Use it for latency-critical UI where segment length may vary.
+
+#### `window_hybrid`
+
+```python
+window_hybrid = WindowStrategy(
+    name="window_hybrid",
+    window=Window(chars=30, tokens=20, max_wait=1.0),
+    window_cut=WindowCut.DIRECT,
+)
+```
+
+- `WindowMode.ANY` is the default, so the first satisfied dimension triggers: 30 characters, 20 tokens, or one second, whichever comes first.
+- The offset comes from the first triggered dimension in the stable order `chars`, `tokens`, `max_wait`, `timeout`.
+- `replace(window=Window(chars=30, tokens=20, max_wait=1.0, mode=WindowMode.ALL))` requires every dimension and uses the last triggered offset.
+- Use it as a general-purpose upper bound: short segments under load, a time bound when the stream stalls.
+
+### Deriving variants
+
+```python
+from sentiflow import Window, WindowCut, strategies
+
+short = strategies.window_chars.replace(window=Window(chars=20))
+marked = strategies.window_chars.replace(
+    first_terminators=frozenset("。！？.!?"),
+    rest_terminators=frozenset("。！？.!?"),
+    window_cut=WindowCut.NEAREST,
+)
+```
+
+- `replace()` revalidates and returns a new frozen instance; presets are never mutated.
+- Restoring terminators on a window strategy re-enables punctuation cuts, and `nearest` then prefers punctuation, then whitespace, then a hard cut.
+- The two families cannot be mixed: `Strategy` has no `window`, and `WindowStrategy` has no `rest_max_length` or top-level `timeout`.
 
 ## 7. Window dimensions
 
@@ -124,6 +344,8 @@ The split avoids an ineffective `window=None` state and keeps regular APIs small
 1. Nearest punctuation and closers.
 2. Whitespace or token boundary.
 3. Hard cut.
+
+With no terminators configured, `nearest` falls back to whitespace and then a hard cut.
 
 Regular `rest_max_length` always uses `nearest`.
 
@@ -155,6 +377,8 @@ Priority order:
 2. Atomic-block completeness.
 3. Window, `rest_max_length`, and `hard_limit`.
 4. Sentence punctuation.
+
+Window presets configure no terminators, so step 4 never applies to them.
 
 ## 10. Lifecycle and concurrency
 
@@ -208,6 +432,7 @@ Integrators feeding untrusted or very long atomic content should cap input size 
 | `first_min_length=4` | Avoid very short openings while keeping common starts fast |
 | `rest_max_length=30` | Practical bound for speech and subtitle segments |
 | `direct` default for windows | Deterministic upper bound and low processing cost |
+| Window presets without terminators | A window is a pure upper bound; punctuation would make segment length unpredictable |
 | No global mutable strategy registry | Avoid shared state and accidental cross-request changes |
 
 ## 14. Testing strategy

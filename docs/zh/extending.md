@@ -55,6 +55,8 @@ bounded = WindowStrategy(
 stream = SentenceStream(bounded)
 ```
 
+`WindowStrategy` 默认不带标点，只按阈值切分。需要标点提前切分时传入 `first_terminators` / `rest_terminators`；使用 `WindowCut.NEAREST` 且没有标点集时，切点退化为空白边界，再退化为硬切。
+
 只有需要所有配置维度都满足时才使用 `WindowMode.ALL`。
 
 ## 3. 基于内置预设派生

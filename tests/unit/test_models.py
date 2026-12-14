@@ -110,9 +110,21 @@ def test_window_strategy_shape() -> None:
     assert "rest_max_length" not in names
     assert "timeout" not in names
     assert strategy.window_cut is WindowCut.DIRECT
+    assert strategy.first_terminators == frozenset()
+    assert strategy.rest_terminators == frozenset()
     changed = strategy.replace(window_cut=WindowCut.NEAREST)
     assert changed is not strategy
     assert changed.window_cut is WindowCut.NEAREST
+
+
+def test_window_strategy_accepts_empty_terminators() -> None:
+    strategy = WindowStrategy(
+        window=Window(chars=10),
+        first_terminators=frozenset(),
+        rest_terminators=frozenset(),
+    )
+    assert strategy.first_terminators == frozenset()
+    assert strategy.rest_terminators == frozenset()
 
 
 @pytest.mark.parametrize(
@@ -150,8 +162,13 @@ def test_builtin_strategy_catalog() -> None:
     assert strategies.tts.timing is Timing.EAGER
     assert strategies.window_chars.window.chars == 30
     assert strategies.window_tokens.window.tokens == 20
-    assert strategies.window_time.window.max_wait == 1.0
+    assert strategies.window_time.window.max_wait == 0.1
     assert strategies.window_hybrid.window.dimensions == ("chars", "tokens", "max_wait")
+    for name in ("window_chars", "window_tokens", "window_time", "window_hybrid"):
+        preset = strategies.get(name)
+        assert isinstance(preset, WindowStrategy)
+        assert preset.first_terminators == frozenset()
+        assert preset.rest_terminators == frozenset()
 
 
 def test_resolve_strategy() -> None:

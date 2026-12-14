@@ -4,6 +4,13 @@
 
 This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). `CHANGELOG_ZH.md` is a maintained translation.
 
+## [Unreleased]
+
+### Changed
+
+- Window strategies no longer cut on punctuation. `WindowStrategy` terminator sets now default to empty, so `window_chars`, `window_tokens`, `window_time`, and `window_hybrid` cut only when a threshold is reached. Pass `first_terminators` / `rest_terminators` through `replace()` to let punctuation cut earlier.
+- `window_time` now uses `Window(max_wait=0.1)` instead of `Window(max_wait=1.0)`.
+
 ## [1.0.0] - 2026-12-11
 
 ### Added

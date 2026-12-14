@@ -158,6 +158,16 @@ nearest = strategies.window_chars.replace(window_cut=WindowCut.NEAREST)
 stream = SentenceStream(nearest)
 ```
 
+Window strategies carry no terminators, so punctuation never cuts and `NEAREST` falls back to whitespace and then a hard cut. Restore marks when you want semantic boundaries:
+
+```python
+marked = strategies.window_chars.replace(
+    first_terminators=frozenset("。！？.!?"),
+    rest_terminators=frozenset("。！？.!?"),
+    window_cut=WindowCut.NEAREST,
+)
+```
+
 ## 4. Lifecycle
 
 | Method | Purpose |
