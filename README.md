@@ -17,7 +17,7 @@ LLM streaming responses arrive as tokenizer fragments, not sentences:
 
 Piping those fragments straight into a UI, a TTS engine, or a translation service produces half-sentences, punctuation split across chunks, and Markdown that gets torn apart mid-render. SentiFlow inserts a buffering layer and only emits at **semantically complete sentence boundaries**, so downstream consumers receive text they can read, speak, or translate directly.
 
-![Token-by-token delivery versus sentence-by-sentence delivery](images/token-vs-sentence.png)
+![Token-by-token delivery versus sentence-by-sentence delivery](https://raw.githubusercontent.com/Soyoger/sentiflow/main/images/token-vs-sentence.png)
 
 ## Features
 
@@ -46,8 +46,10 @@ Requires Python 3.10+.
 ### Install with pip (recommended)
 
 ```bash
-python -m pip install sentiflow
+python -m pip install --no-cache-dir --index-url https://pypi.org/simple sentiflow
 ```
+
+This pins the official index and skips pip's cache, so a new release is installable even if your configured mirror has not synced yet.
 
 ### Install from source
 
@@ -106,13 +108,13 @@ for sentence in sentences(llm_client.stream(prompt)):
 
 Each `feed()` call moves through one pipeline: format parsing, boundary scanning, strategy decisions, output buffering, and the stream facade.
 
-![SentiFlow processing pipeline](images/pipeline.png)
+![SentiFlow processing pipeline](https://raw.githubusercontent.com/Soyoger/sentiflow/main/images/pipeline.png)
 
 ## Splitting rules
 
 SentiFlow ships with ten built-in strategies in two families. Regular strategies split at punctuation and can apply first-sentence, length, Markdown, or timeout rules. Window strategies emit when a character, token, or time threshold is reached.
 
-![Ten built-in strategy presets](images/strategy-presets.png)
+![Ten built-in strategy presets](https://raw.githubusercontent.com/Soyoger/sentiflow/main/images/strategy-presets.png)
 
 ### Regular strategies
 
@@ -168,7 +170,7 @@ Boundary examples:
 
 This problem has been solved before, and not shallowly. Here is the honest landscape, so you can decide whether SentiFlow is worth adding:
 
-![SentiFlow's position among streaming and text-splitting tools](images/positioning.png)
+![SentiFlow's position among streaming and text-splitting tools](https://raw.githubusercontent.com/Soyoger/sentiflow/main/images/positioning.png)
 
 | Project | Language / distribution | Streaming sentences | Markdown / code-block aware | Notes |
 | --- | --- | --- | --- | --- |

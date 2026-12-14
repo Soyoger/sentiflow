@@ -4,6 +4,16 @@
 
 This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). `CHANGELOG_ZH.md` is a maintained translation.
 
+## [1.0.2] - 2026-12-14
+
+### Changed
+
+- The pip install command in both READMEs and both quickstart guides now pins the official index and skips pip's cache: `python -m pip install --no-cache-dir --index-url https://pypi.org/simple sentiflow`. A mirror that has not synced yet no longer makes a fresh release look unavailable.
+
+### Fixed
+
+- The four README diagrams now use absolute `raw.githubusercontent.com` URLs instead of repo-relative paths, so they render on the PyPI project page as well as on GitHub.
+
 ## [1.0.1] - 2026-12-14
 
 ### Added
@@ -41,5 +51,6 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). `CHA
 
 - Reduced orphan punctuation-only fragments from window strategies at punctuation boundaries; forced cuts at window limits may still isolate punctuation, and trailing punctuation is preserved by `flush()`.
 
+[1.0.2]: https://github.com/Soyoger/sentiflow/releases/tag/v1.0.2
 [1.0.1]: https://github.com/Soyoger/sentiflow/releases/tag/v1.0.1
 [1.0.0]: https://github.com/Soyoger/sentiflow/releases/tag/v1.0.0

@@ -10,7 +10,7 @@ from sentiflow.window import Window as LegacyWindow
 
 
 def test_version_is_stable() -> None:
-    assert sentiflow.__version__ == "1.0.1"
+    assert sentiflow.__version__ == "1.0.2"
 
 
 def test_public_api_exports() -> None:

@@ -5,8 +5,10 @@
 ## Install
 
 ```bash
-pip install sentiflow
+python -m pip install --no-cache-dir --index-url https://pypi.org/simple sentiflow
 ```
+
+This pins the official index and skips pip's cache, so a new release is installable even if your configured mirror has not synced yet.
 
 Python 3.10 or newer is required. To install from source instead:
 

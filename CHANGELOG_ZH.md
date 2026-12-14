@@ -6,6 +6,16 @@
 
 本文件遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式。
 
+## [1.0.2] - 2026-12-14
+
+### Changed
+
+- 两份 README 与两份快速上手的 pip 安装命令改为固定官方索引并跳过 pip 缓存：`python -m pip install --no-cache-dir --index-url https://pypi.org/simple sentiflow`。镜像尚未同步时，新版本不会再看起来装不到。
+
+### Fixed
+
+- README 的四张配图改用 `raw.githubusercontent.com` 绝对地址，不再使用仓库相对路径，PyPI 项目页与 GitHub 都能正常显示。
+
 ## [1.0.1] - 2026-12-14
 
 ### Added
@@ -43,5 +53,6 @@
 
 - 减少窗口策略在标点边界处输出孤立纯标点片段的情况；窗口上限触发的强制切分仍可能单独切出标点，末尾标点由 `flush()` 保证保留。
 
+[1.0.2]: https://github.com/Soyoger/sentiflow/releases/tag/v1.0.2
 [1.0.1]: https://github.com/Soyoger/sentiflow/releases/tag/v1.0.1
 [1.0.0]: https://github.com/Soyoger/sentiflow/releases/tag/v1.0.0

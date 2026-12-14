@@ -5,8 +5,10 @@
 ## 安装
 
 ```bash
-pip install sentiflow
+python -m pip install --no-cache-dir --index-url https://pypi.org/simple sentiflow
 ```
+
+固定使用官方索引并跳过 pip 缓存，即使配置的镜像尚未同步新版本也能装到。
 
 要求 Python 3.10 或更高版本。如需从源码安装：
 
