@@ -1,6 +1,6 @@
 # Guides
 
-[English](README.md) | [简体中文](../zh/guides.md)
+[English](index.md) | [简体中文](../zh/guides.md)
 
 ## 1. Streaming models
 

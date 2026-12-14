@@ -1,6 +1,6 @@
 # SentiFlow 文档
 
-[English](../en/README.md) | [简体中文](README.md)
+[English](../en/index.md) | [简体中文](index.md)
 
 ## 阅读顺序
 
@@ -25,6 +25,10 @@
 ## 运行状态
 
 流式切分引擎已实现，覆盖纯文本和文档约定的 Markdown 子集。同步与异步门面共享边界、窗口、超时和文本守恒规则。
+
+## 其他语言实现
+
+- [sentiflow4j](https://github.com/Soyoger/sentiflow4j) —— Java 移植版，版本 1.0.0（Java 21+）。
 
 ## 协作文档
 

@@ -1,6 +1,6 @@
 # 参考手册
 
-[English](../en/reference.md) | [简体中文](README.md)
+[English](../en/reference.md) | [简体中文](index.md)
 
 本页定义公开 API 契约。安装方式与最小可运行示例见[快速开始](quickstart.md)。
 

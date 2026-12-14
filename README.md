@@ -3,9 +3,10 @@
 [![CI](https://github.com/Soyoger/sentiflow/actions/workflows/ci.yml/badge.svg?style=flat-square)](https://github.com/Soyoger/sentiflow/actions/workflows/ci.yml)
 [![Python versions](https://img.shields.io/pypi/pyversions/sentiflow?style=flat-square)](https://pypi.org/project/sentiflow/)
 [![PyPI version](https://img.shields.io/pypi/v/sentiflow?style=flat-square)](https://pypi.org/project/sentiflow/)
+[![Java port](https://img.shields.io/badge/Java-sentiflow4j%201.0.0-007396?style=flat-square)](https://github.com/Soyoger/sentiflow4j)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
 
-**[Documentation](https://soyoger.github.io/sentiflow/)** · [Install](#installation) · [Quick start](#quick-start) · [Splitting rules](#splitting-rules) · [简体中文](./README_ZH.md)
+**[Documentation](https://soyoger.github.io/sentiflow/)** · [Install](#installation) · [Quick start](#quick-start) · [Splitting rules](#splitting-rules) · [Java port](https://github.com/Soyoger/sentiflow4j) · [简体中文](./README_ZH.md)
 
 > A Python SDK that normalizes streaming token output into natural-language sentences.
 
@@ -165,6 +166,14 @@ Boundary examples:
 - **Live translation**: half-sentences translate poorly; whole sentences are stable
 - **Frontend rendering**: keeps Markdown, code blocks, and tables from being torn apart mid-render
 - **Reading experience**: sentence-by-sentence display tracks human reading rhythm better than character jitter
+
+## Other language implementations
+
+| Language | Repository | Status |
+| --- | --- | --- |
+| Java | [Soyoger/sentiflow4j](https://github.com/Soyoger/sentiflow4j) | Released 1.0.0 — Java 21+, zero runtime dependencies, `io.github.soyoger:sentiflow4j:1.0.0` |
+
+If you maintain a port or want one for another language, open an issue.
 
 ## Related work
 

@@ -1,6 +1,6 @@
 # 设计说明
 
-[English](../en/design.md) | [简体中文](README.md)
+[English](../en/design.md) | [简体中文](index.md)
 
 本页解释 SentiFlow 的设计原因。准确签名和默认值见[参考手册](reference.md)。
 

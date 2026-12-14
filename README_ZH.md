@@ -3,9 +3,10 @@
 [![CI](https://github.com/Soyoger/sentiflow/actions/workflows/ci.yml/badge.svg?style=flat-square)](https://github.com/Soyoger/sentiflow/actions/workflows/ci.yml)
 [![Python versions](https://img.shields.io/pypi/pyversions/sentiflow?style=flat-square)](https://pypi.org/project/sentiflow/)
 [![PyPI version](https://img.shields.io/pypi/v/sentiflow?style=flat-square)](https://pypi.org/project/sentiflow/)
+[![Java port](https://img.shields.io/badge/Java-sentiflow4j%201.0.0-007396?style=flat-square)](https://github.com/Soyoger/sentiflow4j)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
 
-**[文档站](https://soyoger.github.io/sentiflow/zh/)** · [安装](#安装) · [快速开始](#快速开始) · [切分规则](#切分规则) · [English](./README.md)
+**[文档站](https://soyoger.github.io/sentiflow/zh/)** · [安装](#安装) · [快速开始](#快速开始) · [切分规则](#切分规则) · [Java 版](https://github.com/Soyoger/sentiflow4j) · [English](./README.md)
 
 > 按自然语言句子逻辑，规整流式 Token 输出的 Python SDK。
 
@@ -166,6 +167,14 @@ SentiFlow 内置十档策略，分为两类。常规策略按标点断句，并�
 - **实时翻译**：半句翻译质量极差，句子级输入才稳定
 - **前端渲染**：避免 Markdown、代码块、表格在渲染中途被撕裂
 - **阅读体验**：按句上屏比逐字跳动更接近人的阅读节奏
+
+## 其他语言实现
+
+| 语言 | 仓库 | 状态 |
+| --- | --- | --- |
+| Java | [Soyoger/sentiflow4j](https://github.com/Soyoger/sentiflow4j) | 已发布 1.0.0 —— Java 21+，零运行时依赖，`io.github.soyoger:sentiflow4j:1.0.0` |
+
+如果你维护了某个移植版，或希望支持其他语言，欢迎提 issue。
 
 ## 相关项目对比
 

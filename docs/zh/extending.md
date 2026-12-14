@@ -1,6 +1,6 @@
 # 扩展指南
 
-[English](../en/extending.md) | [简体中文](README.md)
+[English](../en/extending.md) | [简体中文](index.md)
 
 SentiFlow 提供三个扩展点：
 

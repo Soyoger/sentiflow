@@ -4,7 +4,7 @@
 
 > 本文件是 [CONTRIBUTING.md](CONTRIBUTING.md) 的中文本地化版本。
 
-感谢你愿意为 SentiFlow 做出贡献。提交代码前，请先阅读 [AGENT.md](AGENT.md)、[文档总入口](docs/zh/README.md)、[设计说明](docs/zh/design.md) 与 [API 参考](docs/zh/reference.md)。
+感谢你愿意为 SentiFlow 做出贡献。提交代码前，请先阅读 [AGENT.md](AGENT.md)、[文档总入口](docs/zh/index.md)、[设计说明](docs/zh/design.md) 与 [API 参考](docs/zh/reference.md)。
 
 ## 开发环境
 
@@ -83,7 +83,7 @@ python tests/functional/generate_tests.py --check
 
 ## 文档站点
 
-文档站点使用 MkDocs 与 `mkdocs-static-i18n` 插件构建。每种语言的 `README.md` 即该语言首页：英文在站点根路径，中文在 `/zh/`。每个页面顶部都有语言切换链接。
+文档站点使用 MkDocs 与 `mkdocs-static-i18n` 插件构建。每种语言的 `index.md` 即该语言首页：英文在站点根路径，中文在 `/zh/`。每个页面顶部都有语言切换链接。
 
 [`.github/workflows/docs.yml`](.github/workflows/docs.yml) 在每次推送到 `main` 时自动构建并部署到 GitHub Pages，也可手动触发（`workflow_dispatch`）。一次性设置：仓库 **Settings → Pages → Build and deployment → Source** 必须选择 **GitHub Actions**。无需 `gh-pages` 分支或额外密钥。站点地址为 <https://soyoger.github.io/sentiflow/>。
 

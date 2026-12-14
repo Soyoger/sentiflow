@@ -1,6 +1,6 @@
 # Extending
 
-[English](README.md) | [简体中文](../zh/extending.md)
+[English](index.md) | [简体中文](../zh/extending.md)
 
 SentiFlow exposes three extension points:
 

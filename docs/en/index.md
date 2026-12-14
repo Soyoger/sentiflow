@@ -1,6 +1,6 @@
 # SentiFlow Documentation
 
-[English](README.md) | [简体中文](../zh/README.md)
+[English](index.md) | [简体中文](../zh/index.md)
 
 ## Start here
 
@@ -25,6 +25,10 @@
 ## Runtime status
 
 The streaming engine is implemented for plain text and the documented Markdown subset. Synchronous and asynchronous facades share the same boundary, window, timeout, and text-conservation rules.
+
+## Other language implementations
+
+- [sentiflow4j](https://github.com/Soyoger/sentiflow4j) — the Java port, version 1.0.0 (Java 21+).
 
 ## Community documents
 

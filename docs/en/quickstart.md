@@ -1,6 +1,6 @@
 # Quickstart
 
-[English](README.md) | [简体中文](../zh/quickstart.md)
+[English](index.md) | [简体中文](../zh/quickstart.md)
 
 ## Install
 

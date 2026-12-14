@@ -1,6 +1,6 @@
 # 快速开始
 
-[English](../en/quickstart.md) | [简体中文](README.md)
+[English](../en/quickstart.md) | [简体中文](index.md)
 
 ## 安装
 

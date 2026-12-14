@@ -2,7 +2,7 @@
 
 [English](CONTRIBUTING.md) | [简体中文](CONTRIBUTING_ZH.md)
 
-Thank you for contributing to SentiFlow. Before submitting code, read [AGENT.md](AGENT.md), the [documentation home](docs/en/README.md), the [design guide](docs/en/design.md), and the [API reference](docs/en/reference.md).
+Thank you for contributing to SentiFlow. Before submitting code, read [AGENT.md](AGENT.md), the [documentation home](docs/en/index.md), the [design guide](docs/en/design.md), and the [API reference](docs/en/reference.md).
 
 ## Development environment
 
@@ -81,7 +81,7 @@ python tests/functional/generate_tests.py --check
 
 ## Documentation site
 
-The documentation site is built with MkDocs and the `mkdocs-static-i18n` plugin. Each language's `README.md` is its homepage: English at the site root, Chinese under `/zh/`. Every page has a language switch link at the top.
+The documentation site is built with MkDocs and the `mkdocs-static-i18n` plugin. Each language's `index.md` is its homepage: English at the site root, Chinese under `/zh/`. Every page has a language switch link at the top.
 
 [`.github/workflows/docs.yml`](.github/workflows/docs.yml) builds and deploys the site to GitHub Pages on every push to `main`; it can also be triggered manually (`workflow_dispatch`). One-time setup: repository **Settings → Pages → Build and deployment → Source** must be **GitHub Actions**. No `gh-pages` branch or extra secrets are needed. The site URL is <https://soyoger.github.io/sentiflow/>.
 

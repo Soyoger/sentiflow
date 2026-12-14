@@ -1,6 +1,6 @@
 # Design
 
-[English](README.md) | [简体中文](../zh/design.md)
+[English](index.md) | [简体中文](../zh/design.md)
 
 This page explains why SentiFlow is designed the way it is. For exact signatures and defaults, use [Reference](reference.md).
 

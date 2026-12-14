@@ -1,6 +1,6 @@
 # Reference
 
-[English](README.md) | [简体中文](../zh/reference.md)
+[English](index.md) | [简体中文](../zh/reference.md)
 
 This page documents the public API contract. For installation and a minimal runnable example, see [Quickstart](quickstart.md).
 

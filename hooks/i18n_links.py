@@ -64,8 +64,6 @@ def _rewrite_locale_links(markdown: str, page: Page, config: MkDocsConfig, plugi
         dest = PurePosixPath(rel)
         if locale != default:
             dest = PurePosixPath(locale) / dest
-        if dest.name == "README.md":
-            dest = dest.with_name("index.md")
         parent, name = dest.parent.as_posix(), dest.stem
         if config.use_directory_urls and name != "index":
             dest_uri = f"{parent}/{name}/index.html" if parent != "." else f"{name}/index.html"

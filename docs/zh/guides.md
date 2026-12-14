@@ -1,6 +1,6 @@
 # 使用指南
 
-[English](../en/guides.md) | [简体中文](README.md)
+[English](../en/guides.md) | [简体中文](index.md)
 
 ## 1. 流式模型
 
