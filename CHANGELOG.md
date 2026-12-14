@@ -6,10 +6,20 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). `CHA
 
 ## [Unreleased]
 
+### Added
+
+- `examples/en/` and `examples/zh/` each hold ten live DeepSeek scripts, one per built-in strategy; the four window scripts also demonstrate custom thresholds through `replace(window=Window(...))`.
+- `requirements.txt` now carries `build>=1.2` and `twine>=5.0`, so `python -m build`, `twine check`, and `twine upload` work without the full `dev` extra.
+
 ### Changed
 
 - Window strategies no longer cut on punctuation. `WindowStrategy` terminator sets now default to empty, so `window_chars`, `window_tokens`, `window_time`, and `window_hybrid` cut only when a threshold is reached. Pass `first_terminators` / `rest_terminators` through `replace()` to let punctuation cut earlier.
 - `window_time` now uses `Window(max_wait=0.1)` instead of `Window(max_wait=1.0)`.
+- Version metadata is now `1.0.1b0`, with the classifier moved to `Development Status :: 4 - Beta`.
+
+### Removed
+
+- `examples/deepseek/` and its shared `examples.deepseek._deepseek_chat` helper, together with `tests/unit/test_llm_config.py`. Scripts import `sentiflow` directly, so `examples.deepseek` is no longer importable, and `.env` keeps only `DEEPSEEK_API_KEY`, `DEEPSEEK_BASE_URL`, and `DEEPSEEK_MODEL`.
 
 ## [1.0.0] - 2026-12-11
 

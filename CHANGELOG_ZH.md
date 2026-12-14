@@ -8,10 +8,20 @@
 
 ## [未发布]
 
+### Added
+
+- `examples/en/` 与 `examples/zh/` 各有十个 DeepSeek 实网脚本，每档内置策略一个；四个窗口脚本还演示通过 `replace(window=Window(...))` 自定义阈值。
+- `requirements.txt` 新增 `build>=1.2` 与 `twine>=5.0`，不装完整 `dev` extra 也能执行 `python -m build`、`twine check` 与 `twine upload`。
+
 ### Changed
 
 - 窗口策略不再按标点切分。`WindowStrategy` 的标点集默认为空，`window_chars`、`window_tokens`、`window_time`、`window_hybrid` 只在阈值满足时切分。需要标点提前切分时，通过 `replace()` 传入 `first_terminators` / `rest_terminators`。
 - `window_time` 的默认窗口由 `Window(max_wait=1.0)` 改为 `Window(max_wait=0.1)`。
+- 版本元数据改为 `1.0.1b0`，分类器随之调整为 `Development Status :: 4 - Beta`。
+
+### Removed
+
+- 删除 `examples/deepseek/` 及其共享的 `examples.deepseek._deepseek_chat` 辅助模块，同时删除 `tests/unit/test_llm_config.py`。脚本改为直接导入 `sentiflow`，`examples.deepseek` 不再可导入，`.env` 只保留 `DEEPSEEK_API_KEY`、`DEEPSEEK_BASE_URL` 与 `DEEPSEEK_MODEL`。
 
 ## [1.0.0] - 2026-12-11
 
