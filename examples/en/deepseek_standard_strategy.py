@@ -26,8 +26,8 @@ stream = SentenceStream("standard")
 for chunk in response:
     token = chunk.choices[0].delta.content or ""
     for sentence in stream.feed(token):
-        print(sentence)
+        print("Model output: " + sentence)
 
 # 3. Trailing sentence: flush() releases the fragment that never reached punctuation.
 for sentence in stream.flush():
-    print(sentence)
+    print("Trailing: " + sentence)

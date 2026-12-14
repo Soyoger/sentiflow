@@ -26,11 +26,11 @@ stream = SentenceStream("window_time")
 for chunk in response:
     token = chunk.choices[0].delta.content or ""
     for sentence in stream.feed(token):
-        print(sentence)
+        print("Model output: " + sentence)
 
 # 3. Trailing output: flush() releases the rest that never reached the threshold.
 for sentence in stream.flush():
-    print(sentence)
+    print("Trailing: " + sentence)
 
 # 4. Custom window: derive from the preset and set max_wait to 20 ms.
 custom = strategies.window_time.replace(window=Window(max_wait=0.02))
@@ -43,8 +43,8 @@ stream = SentenceStream(custom)
 for chunk in response:
     token = chunk.choices[0].delta.content or ""
     for sentence in stream.feed(token):
-        print(sentence)
+        print("Model output: " + sentence)
 
 # 5. Trailing output: flush() releases the rest that never reached 20 ms.
 for sentence in stream.flush():
-    print(sentence)
+    print("Trailing: " + sentence)

@@ -26,11 +26,11 @@ stream = SentenceStream("window_hybrid")
 for chunk in response:
     token = chunk.choices[0].delta.content or ""
     for sentence in stream.feed(token):
-        print(sentence)
+        print("模型输出： " + sentence)
 
 # 3. 尾句：flush() 输出未达到阈值的剩余内容。
 for sentence in stream.flush():
-    print(sentence)
+    print("尾句： " + sentence)
 
 # 4. 自定义阈值：基于预设派生，把窗口改成 20 字、10 个 token、累计 20 毫秒。
 custom = strategies.window_hybrid.replace(window=Window(chars=20, tokens=10, max_wait=0.02))
@@ -43,8 +43,8 @@ stream = SentenceStream(custom)
 for chunk in response:
     token = chunk.choices[0].delta.content or ""
     for sentence in stream.feed(token):
-        print(sentence)
+        print("模型输出： " + sentence)
 
 # 5. 尾句：flush() 输出三个维度都未触发的剩余内容。
 for sentence in stream.flush():
-    print(sentence)
+    print("尾句： " + sentence)

@@ -26,11 +26,11 @@ stream = SentenceStream("window_chars")
 for chunk in response:
     token = chunk.choices[0].delta.content or ""
     for sentence in stream.feed(token):
-        print(sentence)
+        print("Model output: " + sentence)
 
 # 3. Trailing output: flush() releases the rest that never reached the threshold.
 for sentence in stream.flush():
-    print(sentence)
+    print("Trailing: " + sentence)
 
 # 4. Custom length: derive from the preset and set the window to 20 chars.
 custom = strategies.window_chars.replace(window=Window(chars=20))
@@ -43,8 +43,8 @@ stream = SentenceStream(custom)
 for chunk in response:
     token = chunk.choices[0].delta.content or ""
     for sentence in stream.feed(token):
-        print(sentence)
+        print("Model output: " + sentence)
 
 # 5. Trailing output: flush() releases the rest that never reached 20 chars.
 for sentence in stream.flush():
-    print(sentence)
+    print("Trailing: " + sentence)

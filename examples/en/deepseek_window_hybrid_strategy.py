@@ -26,11 +26,11 @@ stream = SentenceStream("window_hybrid")
 for chunk in response:
     token = chunk.choices[0].delta.content or ""
     for sentence in stream.feed(token):
-        print(sentence)
+        print("Model output: " + sentence)
 
 # 3. Trailing output: flush() releases the rest that never reached the threshold.
 for sentence in stream.flush():
-    print(sentence)
+    print("Trailing: " + sentence)
 
 # 4. Custom thresholds: derive from the preset and set 20 chars, 10 tokens, 20 ms.
 custom = strategies.window_hybrid.replace(window=Window(chars=20, tokens=10, max_wait=0.02))
@@ -43,8 +43,8 @@ stream = SentenceStream(custom)
 for chunk in response:
     token = chunk.choices[0].delta.content or ""
     for sentence in stream.feed(token):
-        print(sentence)
+        print("Model output: " + sentence)
 
 # 5. Trailing output: flush() releases the rest that no dimension triggered.
 for sentence in stream.flush():
-    print(sentence)
+    print("Trailing: " + sentence)

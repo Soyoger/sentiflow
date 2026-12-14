@@ -26,11 +26,11 @@ stream = SentenceStream("window_time")
 for chunk in response:
     token = chunk.choices[0].delta.content or ""
     for sentence in stream.feed(token):
-        print(sentence)
+        print("模型输出： " + sentence)
 
 # 3. 尾句：flush() 输出未达到阈值的剩余内容。
 for sentence in stream.flush():
-    print(sentence)
+    print("尾句： " + sentence)
 
 # 4. 自定义时间：基于预设派生，把窗口改成累计 20 毫秒，其余行为不变。
 custom = strategies.window_time.replace(window=Window(max_wait=0.02))
@@ -43,8 +43,8 @@ stream = SentenceStream(custom)
 for chunk in response:
     token = chunk.choices[0].delta.content or ""
     for sentence in stream.feed(token):
-        print(sentence)
+        print("模型输出： " + sentence)
 
 # 5. 尾句：flush() 输出未累计满 20 毫秒的剩余内容。
 for sentence in stream.flush():
-    print(sentence)
+    print("尾句： " + sentence)

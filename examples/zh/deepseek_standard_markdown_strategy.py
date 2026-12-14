@@ -26,8 +26,8 @@ stream = SentenceStream("standard_markdown")
 for chunk in response:
     token = chunk.choices[0].delta.content or ""
     for sentence in stream.feed(token):
-        print(sentence)
+        print("模型输出： " + sentence)
 
 # 3. 尾句：flush() 输出末尾没有标点的残句。
 for sentence in stream.flush():
-    print(sentence)
+    print("尾句： " + sentence)

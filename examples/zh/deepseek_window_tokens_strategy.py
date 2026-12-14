@@ -26,11 +26,11 @@ stream = SentenceStream("window_tokens")
 for chunk in response:
     token = chunk.choices[0].delta.content or ""
     for sentence in stream.feed(token):
-        print(sentence)
+        print("模型输出： " + sentence)
 
 # 3. 尾句：flush() 输出未达到阈值的剩余内容。
 for sentence in stream.flush():
-    print(sentence)
+    print("尾句： " + sentence)
 
 # 4. 自定义阈值：基于预设派生，把窗口改成 10 个 token，其余行为不变。
 custom = strategies.window_tokens.replace(window=Window(tokens=10))
@@ -43,8 +43,8 @@ stream = SentenceStream(custom)
 for chunk in response:
     token = chunk.choices[0].delta.content or ""
     for sentence in stream.feed(token):
-        print(sentence)
+        print("模型输出： " + sentence)
 
 # 5. 尾句：flush() 输出未达到 10 个 token 的剩余内容。
 for sentence in stream.flush():
-    print(sentence)
+    print("尾句： " + sentence)
