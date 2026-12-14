@@ -4,7 +4,7 @@
 
 > 本文件是 [CONTRIBUTING.md](CONTRIBUTING.md) 的中文本地化版本。
 
-感谢你愿意为 SentiFlow 做出贡献。提交代码前，请先阅读 [AGENT.md](AGENT.md)、[文档总入口](docs/README.md)、[设计说明](docs/zh/design.md) 与 [API 参考](docs/zh/reference.md)。
+感谢你愿意为 SentiFlow 做出贡献。提交代码前，请先阅读 [AGENT.md](AGENT.md)、[文档总入口](docs/zh/README.md)、[设计说明](docs/zh/design.md) 与 [API 参考](docs/zh/reference.md)。
 
 ## 开发环境
 
@@ -44,8 +44,9 @@ python -m twine check dist/*
 tests/
 ├── unit/          # 模型、注册表、公开 API、引擎与流生命周期
 ├── functional/    # 1000 条中英文语料与同步/异步功能测试
-├── manual/        # 中英文样例的十档策略输出诊断测试
-└── llm/           # 中英文 DeepSeek 真实调用集成脚本（按需运行）
+└── manual/        # 中英文样例的十档策略输出诊断测试
+examples/
+└── deepseek/      # 中英文 DeepSeek 真实调用集成脚本（按需运行）
 ```
 
 查看中英文样例在十档策略下的实际输出：
@@ -54,13 +55,13 @@ tests/
 python -m pytest tests/manual -s -rxX
 ```
 
-`llm/` 下的脚本会发起真实网络请求，默认 pytest 不会收集它们，CI 也不会执行。脚本会自动加载仓库根目录的 `.env`；已导出的环境变量优先级更高。请将 `.env.example` 复制为 `.env` 并填写凭据。如果不需要完整开发依赖，可以安装本地包，并通过 `requirements.txt` 安装脚本依赖：
+`examples/deepseek/` 下的脚本会发起真实网络请求，默认 pytest 不会收集它们，CI 也不会执行。脚本会自动加载仓库根目录的 `.env`；已导出的环境变量优先级更高。请将 `.env.example` 复制为 `.env` 并填写凭据。如果不需要完整开发依赖，可以安装本地包，并通过 `requirements.txt` 安装脚本依赖：
 
 ```powershell
 python -m pip install -e .
 python -m pip install -r requirements.txt
-python tests/llm/deepseek_chat_zh.py
-python tests/llm/deepseek_chat_en.py
+python examples/deepseek/deepseek_chat_zh.py
+python examples/deepseek/deepseek_chat_en.py
 ```
 
 其中 `DEEPSEEK_API_KEY` 必填。不要提交 `.env` 文件或真实凭据。
@@ -77,6 +78,19 @@ python tests/functional/generate_tests.py
 ```powershell
 python tests/functional/data/generate_data.py --check
 python tests/functional/generate_tests.py --check
+```
+
+## 文档站点
+
+文档站点使用 MkDocs 与 `mkdocs-static-i18n` 插件构建。每种语言的 `README.md` 即该语言首页：英文在站点根路径，中文在 `/zh/`。每个页面顶部都有语言切换链接。
+
+[`.github/workflows/docs.yml`](.github/workflows/docs.yml) 在每次推送到 `main` 时自动构建并部署到 GitHub Pages，也可手动触发（`workflow_dispatch`）。一次性设置：仓库 **Settings → Pages → Build and deployment → Source** 必须选择 **GitHub Actions**。无需 `gh-pages` 分支或额外密钥。站点地址为 <https://soyoger.github.io/sentiflow/>。
+
+本地预览：
+
+```powershell
+python -m pip install mkdocs mkdocs-static-i18n
+python -m mkdocs serve
 ```
 
 ## 提交流程

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from tests.llm._deepseek_chat import ConfigurationError, DeepSeekConfig
+from examples.deepseek._deepseek_chat import ConfigurationError, DeepSeekConfig
 
 ENV_NAMES = (
     "DEEPSEEK_API_KEY",

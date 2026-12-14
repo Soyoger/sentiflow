@@ -5,7 +5,7 @@
 [![PyPI version](https://img.shields.io/pypi/v/sentiflow?style=flat-square)](https://pypi.org/project/sentiflow/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
 
-English | [简体中文](./README_ZH.md)
+**[Documentation](https://soyoger.github.io/sentiflow/)** · [Install](#installation) · [Quick start](#quick-start) · [Splitting rules](#splitting-rules) · [简体中文](./README_ZH.md)
 
 > A Python SDK that normalizes streaming token output into natural-language sentences.
 
@@ -18,6 +18,8 @@ LLM streaming responses arrive as tokenizer fragments, not sentences:
 Piping those fragments straight into a UI, a TTS engine, or a translation service produces half-sentences, punctuation split across chunks, and Markdown that gets torn apart mid-render. SentiFlow inserts a buffering layer and only emits at **semantically complete sentence boundaries**, so downstream consumers receive text they can read, speak, or translate directly.
 
 ![Token-by-token delivery versus sentence-by-sentence delivery](images/token-vs-sentence.png)
+
+**Documentation**: [soyoger.github.io/sentiflow](https://soyoger.github.io/sentiflow/) — quickstart, all ten strategies, API reference, extension guide, and design notes, in English and 简体中文.
 
 ## Features
 

@@ -55,6 +55,7 @@ python -m pytest --cov=sentiflow --cov-report=term-missing --cov-fail-under=80
 python -m ruff check .
 python -m mypy src/sentiflow
 python -m build
+python -m mkdocs build --strict
 ```
 
 Run at least the following before submitting:
@@ -64,6 +65,7 @@ python -m pytest --cov=sentiflow --cov-report=term-missing --cov-fail-under=80
 python -m ruff check .
 python -m mypy src/sentiflow
 python -m build
+python -m mkdocs build --strict
 ```
 
 ## Change policy

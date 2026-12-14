@@ -1,0 +1,47 @@
+site_name: SentiFlow
+site_url: https://soyoger.github.io/sentiflow/
+repo_url: https://github.com/Soyoger/sentiflow
+repo_name: Soyoger/sentiflow
+# The default is edit/master/docs/; this repository ships from main.
+edit_uri: edit/main/docs/
+
+theme:
+  name: readthedocs
+
+markdown_extensions:
+  - tables
+  - fenced_code
+  - toc:
+      # The default slugify drops non-ASCII, which turns Chinese headings into
+      # bare numbers. Keep them so anchors match the ones GitHub generates.
+      slugify: !!python/name:markdown.extensions.toc.slugify_unicode
+
+hooks:
+  - hooks/i18n_links.py
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: folder
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+          nav:
+            - Home: README.md
+            - Quickstart: quickstart.md
+            - Guides: guides.md
+            - Reference: reference.md
+            - Extending: extending.md
+            - Design: design.md
+        - locale: zh
+          name: 简体中文
+          build: true
+          nav:
+            - 首页: README.md
+            - 快速开始: quickstart.md
+            - 使用指南: guides.md
+            - 参考手册: reference.md
+            - 扩展指南: extending.md
+            - 设计说明: design.md

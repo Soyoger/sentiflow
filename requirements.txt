@@ -1,4 +1,7 @@
-# Optional dependencies for the live LLM scripts under tests/llm/.
+# Optional dependencies for the live LLM scripts under examples/deepseek/
+# and for building the documentation site (mkdocs serve / mkdocs build).
 # Install the local package separately with: python -m pip install -e .
+mkdocs>=1.6
+mkdocs-static-i18n>=1.3
 openai>=1.0
 python-dotenv>=1.0

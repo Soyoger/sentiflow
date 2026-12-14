@@ -173,6 +173,7 @@ conda-meta/
 
 # mkdocs/Zensical documentation
 /site
+/public
 
 # mypy
 .mypy_cache/

@@ -57,6 +57,7 @@ python -m pytest --cov=sentiflow --cov-report=term-missing --cov-fail-under=80
 python -m ruff check .
 python -m mypy src/sentiflow
 python -m build
+python -m mkdocs build --strict
 ```
 
 提交前至少运行：
@@ -66,6 +67,7 @@ python -m pytest --cov=sentiflow --cov-report=term-missing --cov-fail-under=80
 python -m ruff check .
 python -m mypy src/sentiflow
 python -m build
+python -m mkdocs build --strict
 ```
 
 ## 修改策略

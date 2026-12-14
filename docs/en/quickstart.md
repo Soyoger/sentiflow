@@ -111,7 +111,7 @@ for sentence in sentences(text_deltas(), strategy="first_fast"):
 client.close()
 ```
 
-For DeepSeek, set `OPENAI_API_KEY`, `OPENAI_BASE_URL=https://api.deepseek.com`, and `OPENAI_MODEL=deepseek-chat`. The repository also includes opt-in Chinese and English DeepSeek scripts under `tests/llm/`; see [Contributing](../../CONTRIBUTING.md#test-layout).
+For DeepSeek, set `OPENAI_API_KEY`, `OPENAI_BASE_URL=https://api.deepseek.com`, and `OPENAI_MODEL=deepseek-chat` in the snippet above. The repository also includes opt-in Chinese and English DeepSeek scripts under `examples/deepseek/`; they read `DEEPSEEK_*` variables instead (see [`.env.example`](../../.env.example)) and are documented in [Contributing](../../CONTRIBUTING.md#test-layout).
 
 ## Choose a strategy
 

@@ -5,7 +5,7 @@
 [![PyPI version](https://img.shields.io/pypi/v/sentiflow?style=flat-square)](https://pypi.org/project/sentiflow/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
 
-[English](./README.md) | 简体中文
+**[文档站](https://soyoger.github.io/sentiflow/zh/)** · [安装](#安装) · [快速开始](#快速开始) · [切分规则](#切分规则) · [English](./README.md)
 
 > 按自然语言句子逻辑，规整流式 Token 输出的 Python SDK。
 
@@ -18,6 +18,8 @@
 直接把这些片段吐到 UI、TTS 或翻译管道里，会出现半句话、断在标点中间、Markdown 语法被截断等问题。SentiFlow 在中间加一层缓冲，只在**语义完整的句子边界**处向外输出，让下游拿到的是能直接读、直接播、直接翻译的完整句子。
 
 ![逐 token 输出与按句输出的对比](images/token-vs-sentence.png)
+
+**文档站**：[soyoger.github.io/sentiflow/zh](https://soyoger.github.io/sentiflow/zh/) —— 快速开始、十档策略、参考手册、扩展指南与设计说明，中英双语。
 
 ## 特性
 

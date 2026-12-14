@@ -2,7 +2,7 @@
 
 [English](CONTRIBUTING.md) | [简体中文](CONTRIBUTING_ZH.md)
 
-Thank you for contributing to SentiFlow. Before submitting code, read [AGENT.md](AGENT.md), the [documentation home](docs/README.md), the [design guide](docs/en/design.md), and the [API reference](docs/en/reference.md).
+Thank you for contributing to SentiFlow. Before submitting code, read [AGENT.md](AGENT.md), the [documentation home](docs/en/README.md), the [design guide](docs/en/design.md), and the [API reference](docs/en/reference.md).
 
 ## Development environment
 
@@ -42,8 +42,9 @@ The repository separates tests by purpose:
 tests/
 ├── unit/          # Models, registries, public API, engine, and stream lifecycle
 ├── functional/    # 1000 Chinese/English records with sync/async streaming tests
-├── manual/        # Ten-strategy diagnostics for Chinese and English samples
-└── llm/           # Opt-in live DeepSeek integrations for Chinese and English
+└── manual/        # Ten-strategy diagnostics for Chinese and English samples
+examples/
+└── deepseek/      # Opt-in live DeepSeek integrations for Chinese and English
 ```
 
 Print the actual output for all ten strategies:
@@ -52,13 +53,13 @@ Print the actual output for all ten strategies:
 python -m pytest tests/manual -s -rxX
 ```
 
-The `llm/` scripts make real network calls and are not collected by the default pytest run or executed in CI. They load the repository-root `.env` automatically; exported environment variables take precedence. Copy `.env.example` to `.env` and fill in your credentials. If you do not need the full development extra, install the local package and script dependencies from `requirements.txt`:
+The `examples/deepseek/` scripts make real network calls and are not collected by the default pytest run or executed in CI. They load the repository-root `.env` automatically; exported environment variables take precedence. Copy `.env.example` to `.env` and fill in your credentials. If you do not need the full development extra, install the local package and script dependencies from `requirements.txt`:
 
 ```powershell
 python -m pip install -e .
 python -m pip install -r requirements.txt
-python tests/llm/deepseek_chat_zh.py
-python tests/llm/deepseek_chat_en.py
+python examples/deepseek/deepseek_chat_zh.py
+python examples/deepseek/deepseek_chat_en.py
 ```
 
 `DEEPSEEK_API_KEY` is required. Never commit `.env` files or real credentials.
@@ -75,6 +76,19 @@ Generated files are committed. Use `--check` before submitting to verify that th
 ```powershell
 python tests/functional/data/generate_data.py --check
 python tests/functional/generate_tests.py --check
+```
+
+## Documentation site
+
+The documentation site is built with MkDocs and the `mkdocs-static-i18n` plugin. Each language's `README.md` is its homepage: English at the site root, Chinese under `/zh/`. Every page has a language switch link at the top.
+
+[`.github/workflows/docs.yml`](.github/workflows/docs.yml) builds and deploys the site to GitHub Pages on every push to `main`; it can also be triggered manually (`workflow_dispatch`). One-time setup: repository **Settings → Pages → Build and deployment → Source** must be **GitHub Actions**. No `gh-pages` branch or extra secrets are needed. The site URL is <https://soyoger.github.io/sentiflow/>.
+
+Local preview:
+
+```powershell
+python -m pip install mkdocs mkdocs-static-i18n
+python -m mkdocs serve
 ```
 
 ## Submission workflow

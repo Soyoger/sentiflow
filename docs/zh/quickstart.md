@@ -111,7 +111,7 @@ for sentence in sentences(text_deltas(), strategy="first_fast"):
 client.close()
 ```
 
-使用 DeepSeek 时，设置 `OPENAI_API_KEY`、`OPENAI_BASE_URL=https://api.deepseek.com` 和 `OPENAI_MODEL=deepseek-chat`。仓库还在 `tests/llm/` 下提供了按需运行的中英文 DeepSeek 脚本，详见[参与贡献](../../CONTRIBUTING.md#测试目录)。
+使用 DeepSeek 时，在上面的示例中设置 `OPENAI_API_KEY`、`OPENAI_BASE_URL=https://api.deepseek.com` 和 `OPENAI_MODEL=deepseek-chat`。仓库还在 `examples/deepseek/` 下提供了按需运行的中英文 DeepSeek 脚本，它们读取的是 `DEEPSEEK_*` 变量（见 [`.env.example`](../../.env.example)），详见[参与贡献](../../CONTRIBUTING_ZH.md#测试目录)。
 
 ## 选择策略
 

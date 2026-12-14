@@ -58,3 +58,15 @@ jobs:
         run: python -m twine check dist/*
       - name: Verify wheel contents
         run: python -c "import zipfile, glob; wheel = glob.glob('dist/*.whl')[0]; names = zipfile.ZipFile(wheel).namelist(); assert 'sentiflow/py.typed' in names; print('\n'.join(names))"
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Install documentation dependencies
+        run: python -m pip install mkdocs mkdocs-static-i18n
+      - name: Build documentation
+        run: python -m mkdocs build --strict
