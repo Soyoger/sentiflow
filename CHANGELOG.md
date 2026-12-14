@@ -4,7 +4,7 @@
 
 This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). `CHANGELOG_ZH.md` is a maintained translation.
 
-## [Unreleased]
+## [1.0.1] - 2026-12-14
 
 ### Added
 
@@ -15,7 +15,6 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). `CHA
 
 - Window strategies no longer cut on punctuation. `WindowStrategy` terminator sets now default to empty, so `window_chars`, `window_tokens`, `window_time`, and `window_hybrid` cut only when a threshold is reached. Pass `first_terminators` / `rest_terminators` through `replace()` to let punctuation cut earlier.
 - `window_time` now uses `Window(max_wait=0.1)` instead of `Window(max_wait=1.0)`.
-- Version metadata is now `1.0.1b0`, with the classifier moved to `Development Status :: 4 - Beta`.
 
 ### Removed
 
@@ -42,4 +41,5 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). `CHA
 
 - Reduced orphan punctuation-only fragments from window strategies at punctuation boundaries; forced cuts at window limits may still isolate punctuation, and trailing punctuation is preserved by `flush()`.
 
+[1.0.1]: https://github.com/Soyoger/sentiflow/releases/tag/v1.0.1
 [1.0.0]: https://github.com/Soyoger/sentiflow/releases/tag/v1.0.0
